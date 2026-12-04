@@ -3,6 +3,7 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
+import danger_tools
 import extra_tools
 import manage_tools
 
@@ -70,6 +71,10 @@ extra_tools.register(mcp)
 # Switch on in .env with: ENABLE_MANAGE_TOOLS=true
 if os.getenv("ENABLE_MANAGE_TOOLS", "").lower() == "true":
     manage_tools.register(mcp)
+
+# Deletes, kicks and bans. Switch on in .env with: ENABLE_DANGER_TOOLS=true
+if os.getenv("ENABLE_DANGER_TOOLS", "").lower() == "true":
+    danger_tools.register(mcp)
 
 
 if __name__ == "__main__":
