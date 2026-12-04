@@ -1,3 +1,5 @@
+from mcp.server.mcpserver.exceptions import ToolError
+
 from discord_api.client import (
     get_from_discord,
     patch_to_discord,
@@ -5,6 +7,15 @@ from discord_api.client import (
     post_to_discord,
     put_to_discord,
 )
+
+
+def check_content(content):
+    # clear errors before Discord is called
+    if not content.strip():
+        raise ToolError("Message is empty.")
+
+    if len(content) > 2000:
+        raise ToolError("Message is too long. The limit is 2000 characters.")
 
 
 def read_messages(channel_id, limit=20):
@@ -27,6 +38,8 @@ def read_messages(channel_id, limit=20):
 
 
 def send_message(channel_id, content):
+    check_content(content)
+
     body = {
         "content": content,
         # stops the bot from pinging @everyone, roles or users
@@ -42,6 +55,8 @@ def send_message(channel_id, content):
 
 
 def reply_to_message(channel_id, message_id, content):
+    check_content(content)
+
     body = {
         "content": content,
         "message_reference": {"message_id": message_id},
@@ -72,6 +87,8 @@ def search_messages(channel_id, text):
 
 
 def edit_message(channel_id, message_id, content):
+    check_content(content)
+
     # Discord only lets the bot edit messages it sent itself
     body = {"content": content, "allowed_mentions": {"parse": []}}
     message = patch_to_discord(f"/channels/{channel_id}/messages/{message_id}", body)
