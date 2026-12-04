@@ -3,6 +3,7 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
+import community_tools
 import danger_tools
 import extra_tools
 import manage_tools
@@ -68,10 +69,12 @@ def create_thread(channel_id: str, message_id: str, name: str) -> dict:
 
 
 extra_tools.register(mcp)
+community_tools.register(mcp)
 
 # Switch on in .env with: ENABLE_MANAGE_TOOLS=true
 if os.getenv("ENABLE_MANAGE_TOOLS", "").lower() == "true":
     manage_tools.register(mcp)
+    community_tools.register_manage(mcp)
 
 # Deletes, kicks and bans. Switch on in .env with: ENABLE_DANGER_TOOLS=true
 if os.getenv("ENABLE_DANGER_TOOLS", "").lower() == "true":

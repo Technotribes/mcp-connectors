@@ -32,6 +32,21 @@ def read_messages(channel_id, limit=20):
             "content": message["content"],
             "time": message["timestamp"],
         }
+
+        # images and files posted with the message
+        attachments = []
+        for attachment in message.get("attachments", []):
+            attachment_info = {
+                "id": attachment["id"],
+                "file_name": attachment["filename"],
+                "type": attachment.get("content_type"),
+                "url": attachment["url"],
+            }
+            attachments.append(attachment_info)
+
+        if attachments:
+            message_info["attachments"] = attachments
+
         result.append(message_info)
 
     return result
