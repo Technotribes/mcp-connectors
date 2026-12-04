@@ -3,6 +3,7 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
+import extra_tools
 import manage_tools
 
 from discord_api import channels, members, messages, reactions, roles, servers, threads
@@ -63,6 +64,8 @@ def create_thread(channel_id: str, message_id: str, name: str) -> dict:
     """Start a thread on a message. To post inside it, use send_message with the thread id as channel_id. Only create a thread when the user asks."""
     return threads.create_thread(channel_id, message_id, name)
 
+
+extra_tools.register(mcp)
 
 # Switch on in .env with: ENABLE_MANAGE_TOOLS=true
 if os.getenv("ENABLE_MANAGE_TOOLS", "").lower() == "true":

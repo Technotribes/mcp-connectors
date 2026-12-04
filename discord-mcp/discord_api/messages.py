@@ -1,4 +1,10 @@
-from discord_api.client import get_from_discord, post_to_discord
+from discord_api.client import (
+    get_from_discord,
+    patch_to_discord,
+    post_file_to_discord,
+    post_to_discord,
+    put_to_discord,
+)
 
 
 def read_messages(channel_id, limit=20):
@@ -49,3 +55,39 @@ def reply_to_message(channel_id, message_id, content):
         "content": message["content"],
         "time": message["timestamp"],
     }
+
+
+def search_messages(channel_id, text):
+    # looks only through the latest 100 messages of the channel
+    recent_messages = read_messages(channel_id, 100)
+    search_text = text.lower()
+    matches = []
+
+    for message in recent_messages:
+        content = message["content"].lower()
+        if search_text in content:
+            matches.append(message)
+
+    return matches
+
+
+def edit_message(channel_id, message_id, content):
+    # Discord only lets the bot edit messages it sent itself
+    body = {"content": content, "allowed_mentions": {"parse": []}}
+    message = patch_to_discord(f"/channels/{channel_id}/messages/{message_id}", body)
+
+    return {"id": message["id"], "content": message["content"]}
+
+
+def pin_message(channel_id, message_id):
+    put_to_discord(f"/channels/{channel_id}/messages/pins/{message_id}")
+
+    return {"pinned": True, "message_id": message_id}
+
+
+def send_text_file(channel_id, file_name, text):
+    # the file is made from the given text, nothing is read from the computer
+    files = {"files[0]": (file_name, text.encode("utf-8"), "text/plain")}
+    message = post_file_to_discord(f"/channels/{channel_id}/messages", None, files)
+
+    return {"id": message["id"], "file_name": file_name}

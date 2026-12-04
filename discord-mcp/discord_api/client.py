@@ -21,12 +21,16 @@ def get_headers():
     }
 
 
-def send_request(method, path, body=None):
+def send_request(method, path, body=None, files=None):
     full_url = API_URL + path
     headers = get_headers()
 
     try:
-        response = httpx.request(method, full_url, headers=headers, json=body)
+        # a file upload cannot be sent as json, so it goes as form data
+        if files:
+            response = httpx.request(method, full_url, headers=headers, data=body, files=files)
+        else:
+            response = httpx.request(method, full_url, headers=headers, json=body)
     except httpx.RequestError:
         raise ToolError("Could not reach Discord. Check the internet connection.")
 
@@ -77,3 +81,7 @@ def patch_to_discord(path, body):
 
 def delete_from_discord(path):
     return send_request("DELETE", path)
+
+
+def post_file_to_discord(path, form_fields, files):
+    return send_request("POST", path, form_fields, files)
