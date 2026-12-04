@@ -81,10 +81,14 @@ if os.getenv("ENABLE_DANGER_TOOLS", "").lower() == "true":
     danger_tools.register(mcp)
 
 
-if __name__ == "__main__":
+def main():
     # Claude Desktop starts the server with --stdio
     # Without it, the server runs on port 8010 for the Inspector
     if "--stdio" in sys.argv:
         mcp.run(transport="stdio")
     else:
         mcp.run(transport="streamable-http", host="127.0.0.1", port=8010)
+
+
+if __name__ == "__main__":
+    main()
