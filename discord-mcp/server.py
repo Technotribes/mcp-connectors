@@ -1,3 +1,5 @@
+import sys
+
 from mcp.server.mcpserver import MCPServer
 
 from discord_api import channels, members, messages, servers
@@ -36,4 +38,9 @@ def list_members(server_id: str, limit: int = 50) -> list[dict]:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http", host="127.0.0.1", port=8010)
+    # Claude Desktop starts the server with --stdio
+    # Without it, the server runs on port 8010 for the Inspector
+    if "--stdio" in sys.argv:
+        mcp.run(transport="stdio")
+    else:
+        mcp.run(transport="streamable-http", host="127.0.0.1", port=8010)
