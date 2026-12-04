@@ -69,3 +69,11 @@ def post_to_discord(path, body):
 
 def put_to_discord(path):
     return send_request("PUT", path)
+
+
+def patch_to_discord(path, body):
+    return send_request("PATCH", path, body)
+
+
+def delete_from_discord(path):
+    return send_request("DELETE", path)
