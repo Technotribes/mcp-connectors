@@ -2,7 +2,7 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
-from discord_api import channels, members, messages, servers
+from discord_api import channels, members, messages, reactions, roles, servers, threads
 
 mcp = MCPServer("discord-connector")
 
@@ -35,6 +35,30 @@ def send_message(channel_id: str, content: str) -> dict:
 def list_members(server_id: str, limit: int = 50) -> list[dict]:
     """List the members of a Discord server. Get server_id from list_servers."""
     return members.list_members(server_id, limit)
+
+
+@mcp.tool()
+def list_roles(server_id: str) -> list[dict]:
+    """List the roles in a Discord server. Get server_id from list_servers."""
+    return roles.list_roles(server_id)
+
+
+@mcp.tool()
+def reply_to_message(channel_id: str, message_id: str, content: str) -> dict:
+    """Reply to a specific message as the bot. Get message_id from read_messages. Other people can see it, so only reply when the user asks."""
+    return messages.reply_to_message(channel_id, message_id, content)
+
+
+@mcp.tool()
+def add_reaction(channel_id: str, message_id: str, emoji: str) -> dict:
+    """Add an emoji reaction to a message. emoji is the character itself, such as a thumbs up. Only react when the user asks."""
+    return reactions.add_reaction(channel_id, message_id, emoji)
+
+
+@mcp.tool()
+def create_thread(channel_id: str, message_id: str, name: str) -> dict:
+    """Start a thread on a message. To post inside it, use send_message with the thread id as channel_id. Only create a thread when the user asks."""
+    return threads.create_thread(channel_id, message_id, name)
 
 
 if __name__ == "__main__":

@@ -33,3 +33,19 @@ def send_message(channel_id, content):
         "content": message["content"],
         "time": message["timestamp"],
     }
+
+
+def reply_to_message(channel_id, message_id, content):
+    body = {
+        "content": content,
+        "message_reference": {"message_id": message_id},
+        # no pings, not even for the person being replied to
+        "allowed_mentions": {"parse": [], "replied_user": False},
+    }
+    message = post_to_discord(f"/channels/{channel_id}/messages", body)
+
+    return {
+        "id": message["id"],
+        "content": message["content"],
+        "time": message["timestamp"],
+    }

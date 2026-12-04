@@ -31,6 +31,11 @@ def send_request(method, path, body=None):
         raise ToolError("Could not reach Discord. Check the internet connection.")
 
     check_response(response)
+
+    # 204 means success with nothing to return (used by reactions)
+    if response.status_code == 204:
+        return None
+
     return response.json()
 
 
@@ -45,7 +50,7 @@ def check_response(response):
     elif status == 403:
         message = "The bot does not have permission to do this."
     elif status == 404:
-        message = "Server or channel not found. Check the ID."
+        message = "Server, channel or message not found. Check the ID."
     elif status == 429:
         message = "Too many requests. Wait a few seconds and try again."
     else:
@@ -60,3 +65,7 @@ def get_from_discord(path):
 
 def post_to_discord(path, body):
     return send_request("POST", path, body)
+
+
+def put_to_discord(path):
+    return send_request("PUT", path)
