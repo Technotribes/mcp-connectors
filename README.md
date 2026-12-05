@@ -5,3 +5,4 @@ Unofficial MCP connectors for popular platforms that have no official MCP server
 | Connector | What it does | Setup |
 |---|---|---|
 | Discord | Read, post and manage a Discord server through your own bot | [Guide](discord-mcp/README.md) |
+| Angel One | Read your account and share prices (read-only) | [Guide](angelone-mcp/README.md) |
