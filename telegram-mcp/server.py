@@ -5,6 +5,8 @@ from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
 
+import edit_tools
+import interactive_tools
 import media_tools
 from telegram_api import chats, sending, store, updates
 from telegram_api.access import check_chat
@@ -12,6 +14,8 @@ from tool_labels import READ_ONLY, WRITE
 
 mcp = MCPServer("telegram-connector")
 media_tools.register(mcp)
+interactive_tools.register(mcp)
+edit_tools.register(mcp)
 
 
 @mcp.tool(annotations=READ_ONLY)

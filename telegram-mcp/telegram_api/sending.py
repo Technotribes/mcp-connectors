@@ -48,6 +48,17 @@ def send_text(chat_id, text, formatting=None, silent=False, topic_id=None,
     return {"sent": True, "chat_id": message["chat"]["id"], "message_id": message["message_id"]}
 
 
+def post_message(method, chat_id, params, topic_id=None, files=None):
+    """Send or change one message and save the result."""
+    check_chat(chat_id)
+    params = {"chat_id": chat_id, **params}
+    if topic_id:
+        params["message_thread_id"] = topic_id
+    message = call_telegram(method, params, files=files)
+    remember(message)
+    return {"done": True, "chat_id": message["chat"]["id"], "message_id": message["message_id"]}
+
+
 def link_buttons(links):
     """Turn [{"text": ..., "url": ...}] into one button per row."""
     if not links:

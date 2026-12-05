@@ -81,6 +81,22 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 | download_attachment | Save a received file |
 | view_image | Let Claude look at a received picture |
 
+### Polls, places and fun
+| Tool | What it does |
+|---|---|
+| send_poll, stop_poll | Poll or quiz, and its final counts |
+| send_location, update_live_location, stop_live_location | Map location, also live |
+| send_venue | Named place with address |
+| send_contact | Contact card |
+| send_dice | Animated dice, darts and more |
+
+### Edit, react and pin
+| Tool | What it does |
+|---|---|
+| edit_message_text, edit_message_caption, edit_message_media, edit_message_buttons | Change a message the bot sent |
+| react_to_message | Emoji reaction |
+| pin_message, unpin_message, unpin_all_messages | Pins (needs the Pin messages right in groups) |
+
 ## Safety and privacy
 
 - The connector runs on your computer with your own bot token. Never share or commit the token.
