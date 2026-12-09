@@ -19,6 +19,8 @@ You need Claude Desktop. You do not need to edit any files.
 4. Click **Install**, paste your bot token, and click **Save**. Leave **Extra tool groups** as `all`, or type `none` to keep only the basic tools.
 5. Turn the extension on, start a new chat, and ask: `Show my bot profile`.
 
+Something not working? See [If something goes wrong](../README.md#if-something-goes-wrong) in the main README.
+
 If you prefer to edit the config file yourself, use the manual setup below.
 
 ## Setup

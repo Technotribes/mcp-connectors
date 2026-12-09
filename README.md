@@ -37,7 +37,41 @@ Claude Code can install the connector and its guide skill together, in two comma
 /plugin install telegram-connector@akshit-mcp-connectors
 ```
 
-Claude Code asks for your token once. Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others. Then run `/reload-plugins` and start asking.
+Claude Code asks for your token once. Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others. Then run:
+
+```
+/reload-plugins
+```
+
+Now ask Claude to use the connector, for example: `Using telegram-connector, show my bot profile`.
+
+If Claude says the connector "failed to connect", see [If something goes wrong](#if-something-goes-wrong) below. This can happen the first time, because the first start takes longer.
+
+## If something goes wrong
+
+**Claude Code says the connector "failed to connect" (usually the first time)**
+
+The first start takes longer, and Claude Code remembers the failure. Reconnect it:
+
+1. Type `/mcp` and press Enter.
+2. Move down to `plugin:telegram-connector` (or the connector you installed) and press Enter. It says "Reconnected".
+3. Ask your question again.
+
+**Claude Code cannot start the connector at all**
+
+Check that uv is installed by running this in your terminal. If it prints a version number, uv is fine. If not, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and try again.
+
+```
+uv --version
+```
+
+**Claude Desktop: the extension shows "Disabled"**
+
+Turn on the switch next to "Disabled", then start a new chat. New tools only appear in a new chat.
+
+**Wrong token or key**
+
+In Claude Desktop, open **Settings, Desktop app, Extensions**, click **Configure** on the extension, paste the right value, and click **Save**.
 
 ## Optional: skills in Claude Desktop and claude.ai
 

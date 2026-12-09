@@ -61,6 +61,8 @@ You need Claude Desktop. You do not need to edit any files or install Python.
    - **Switch on delete and moderation tools** lets Claude delete messages and time out, kick or ban members.
 5. Click **Save**, turn the extension on, start a new chat, and ask: `List the channels in my server`.
 
+Something not working? See [If something goes wrong](../README.md#if-something-goes-wrong) in the main README.
+
 If you prefer to edit the config file yourself, use the manual setup below.
 
 ## Setup

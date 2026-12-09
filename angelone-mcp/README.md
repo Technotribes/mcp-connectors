@@ -61,6 +61,8 @@ You need Claude Desktop. You do not need to edit any files or install Python.
 4. Click **Install** and fill in the four boxes: client ID, PIN, TOTP secret and SmartAPI key. They stay on your computer.
 5. Click **Save**, turn the extension on, start a new chat, and ask: `Show my funds`.
 
+Something not working? See [If something goes wrong](../README.md#if-something-goes-wrong) in the main README.
+
 If you prefer to edit the config file yourself, use the manual setup below.
 
 ## Setup
