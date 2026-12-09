@@ -1,0 +1,79 @@
+{
+  "manifest_version": "0.4",
+  "name": "angelone-connector",
+  "display_name": "Angel One Connector",
+  "version": "0.1.1",
+  "description": "Read-only access to your Angel One account and Indian market data: holdings, positions, funds, orders, prices, option chain and estimates.",
+  "long_description": "Ask Claude about your Angel One holdings, positions, funds, orders, share prices, past price data, option chain, put call ratio, open interest and market movers. It is read-only: it has no tools to buy, sell, change or cancel orders. It runs on your computer with your own Angel One SmartAPI key. Your login details stay on your computer.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AkshitMunjal/mcp-connectors"
+  },
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "ANGEL_CLIENT_ID": "${user_config.client_id}",
+        "ANGEL_PIN": "${user_config.pin}",
+        "ANGEL_TOTP_SECRET": "${user_config.totp_secret}",
+        "ANGEL_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID",
+      "description": "Your Angel One client code.",
+      "sensitive": true,
+      "required": true
+    },
+    "pin": {
+      "type": "string",
+      "title": "PIN",
+      "description": "Your Angel One login PIN.",
+      "sensitive": true,
+      "required": true
+    },
+    "totp_secret": {
+      "type": "string",
+      "title": "TOTP secret",
+      "description": "The long secret text shown when you enable TOTP in Angel One, not the 6-digit code.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "SmartAPI key",
+      "description": "The API key from your Angel One SmartAPI app.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools_generated": false
+}
