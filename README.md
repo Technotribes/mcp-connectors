@@ -25,9 +25,9 @@ You need Claude Desktop. You do not need to edit any files or install Python.
 
 Each connector's folder has a README with the steps to get your token or key.
 
-## Install the skills
+## Optional: install the skills
 
-Each connector has a skill that teaches Claude how to use its tools well and safely. The skills are free. You still need the connector itself, set up from its guide in the table above.
+The connectors work without skills. A skill is an optional extra that teaches Claude how to use a connector's tools well and safely. Skills are free. Install the connector first (see One-click install above).
 
 **Claude Desktop or claude.ai:** open **Settings > Plugins > Add > Add marketplace** and enter:
 
