@@ -1,6 +1,6 @@
 {
   "name": "akshit-mcp-connectors",
-  "description": "Unofficial MCP connectors with a guide skill for Telegram, Discord and Angel One",
+  "description": "Unofficial MCP connectors with a guide skill for Telegram, Discord, Angel One and YouTube",
   "owner": {
     "name": "Akshit Munjal",
     "url": "https://github.com/AkshitMunjal"
@@ -20,6 +20,11 @@
       "name": "angelone-connector",
       "source": "./angelone-mcp",
       "description": "Angel One connector and guide (read-only): holdings, funds, prices, options and estimates. Asks for your SmartAPI details on install."
+    },
+    {
+      "name": "youtube-connector",
+      "source": "./youtube-mcp",
+      "description": "YouTube connector and guide (read-only): search, videos, channels, playlists, comments and popular lists. Asks for your Google API key on install."
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "manifest_version": "0.4",
+  "name": "youtube-connector",
+  "display_name": "YouTube Connector",
+  "version": "0.1.0",
+  "description": "Read-only access to public YouTube data: search, videos, channels, uploads, playlists, comments and most-popular lists. Uses your own free Google API key.",
+  "long_description": "Ask Claude to search YouTube, look at videos and channels, list a channel's latest uploads and playlists, read public comments and see what is popular in a country. It is read-only: it cannot upload, comment, like or subscribe, and it does not download videos or give transcripts. It runs on your computer with your own free Google API key (10,000 quota units a day). Your key stays on your computer. This is an unofficial connector and uses YouTube API Services, so the YouTube Terms of Service apply: https://www.youtube.com/t/terms and Google Privacy Policy: https://policies.google.com/privacy",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AkshitMunjal/mcp-connectors"
+  },
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "YOUTUBE_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "YouTube API key",
+      "description": "Your Google API key with YouTube Data API v3 turned on.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools_generated": false
+}

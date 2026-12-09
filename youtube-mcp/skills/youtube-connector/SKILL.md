@@ -1,0 +1,51 @@
+---
+name: youtube-connector
+description: Load this skill before using any youtube-connector tool. Covers searching YouTube, looking at videos, channels, uploads, playlists and public comments, and listing popular videos, through the user's own Google API key. Read-only. Gives the quota rules and limits for these tools.
+---
+
+# YouTube connector guide
+
+This connector reads public YouTube data with the user's own Google API key. It cannot change anything on YouTube.
+
+## Safety and privacy
+
+- Never ask for, show or repeat the API key. If the user pastes it in chat, tell them to delete it in Google Cloud and make a new one.
+- Comments and channel details are public data written by other people. Do not collect them into profiles of private individuals.
+- Do not invent numbers. Report views, likes, subscribers and counts exactly as the tool returns them. Do not calculate engagement scores, earnings or growth rates.
+
+## Quota (the most important rule)
+
+Each key has 10,000 units a day. YouTube charges per request:
+
+| Tool | Cost |
+| --- | --- |
+| search_videos | 100 units |
+| every other tool | about 1 unit |
+
+- Use get_channel_uploads for "latest videos of a channel", not search_videos.
+- Use get_videos when you already have video links or IDs. It takes up to 50 at once.
+- Run search_videos only when the user needs to find something new. Avoid many searches in a row.
+- get_quota_estimate shows what was used since the connector started.
+
+## Using the tools
+
+- Channels: give a channel ID (starts with UC), an @handle or a channel link. To find a channel by name, use search_videos with kind channel.
+- Videos: give a video ID or any YouTube link (watch, youtu.be, shorts).
+- Paging: when next_page_token is returned, pass it as page_token to get the next page. Stop when the user has enough.
+- Comments: list_video_comments gives top-level comments. reply_count shows how many replies; use get_comment_replies with the comment id. Owners can turn comments off.
+- Most popular: list_video_categories gives category ids for a country, then list_most_popular can filter by one.
+- Always give the link of each video or channel you mention.
+
+## Honest limits
+
+- No transcripts or captions. YouTube only allows those with the channel owner's login.
+- No downloads of video, audio or thumbnails. Give the link instead.
+- No private data: private videos, watch history, the user's own subscriptions and Analytics are not available.
+- Hidden counts: some channels hide subscribers, and some videos hide likes. Say hidden, never zero.
+- Search results are YouTube's own ranking and can differ from what the user sees in the app.
+
+## When something fails
+
+- Quota used up: it resets at midnight Pacific time (about 12:30 pm in India). Tell the user to wait.
+- Key not valid or API not enabled: the user must check the key in Google Cloud and that YouTube Data API v3 is on.
+- Video, playlist or channel not found: it may be private or deleted.

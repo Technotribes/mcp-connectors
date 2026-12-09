@@ -23,6 +23,7 @@ DUMMY_ENV = {
     "DISCORD_BOT_TOKEN": "dummy",
     "ENABLE_MANAGE_TOOLS": "true",
     "ENABLE_DANGER_TOOLS": "true",
+    "YOUTUBE_API_KEY": "dummy",
     "ANGEL_CLIENT_ID": "dummy",
     "ANGEL_PIN": "0000",
     "ANGEL_TOTP_SECRET": "ABCDEFGHIJKLMNOP",

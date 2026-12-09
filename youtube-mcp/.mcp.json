@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "youtube-connector": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "YOUTUBE_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}

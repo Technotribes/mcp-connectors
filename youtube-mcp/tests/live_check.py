@@ -1,0 +1,49 @@
+"""Calls each YouTube tool once with your real key and prints a short summary.
+
+Uses about 110 quota units. It never prints your API key.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from youtube_api import channels, charts, client, comments, playlists, search, videos
+
+
+def main():
+    found = search.search("python tutorial", "video", 2, "relevance", "", "", "", "", "any", "", "")
+    print("search_videos:", [item["title"] for item in found["results"]])
+
+    data = videos.get_videos(["https://youtu.be/jNQXAC9IVRw"])
+    first = data["videos"][0]
+    print("get_videos:", first["title"], "| views:", first["view_count"], "| length:", first["duration"])
+
+    info = channels.get_channel("@Google")
+    print("get_channel:", info["title"], "| subscribers:", info["subscriber_count"], "| videos:", info["video_count"])
+
+    uploads = channels.get_channel_uploads("@Google", 3, True, "")
+    print("get_channel_uploads:", [(item["title"], item.get("duration")) for item in uploads["uploads"]])
+
+    lists = playlists.list_channel_playlists("@Google", 2, "")
+    print("list_channel_playlists:", [item["title"] for item in lists["playlists"]])
+    if lists["playlists"]:
+        inside = playlists.get_playlist_items(lists["playlists"][0]["id"], 2, "")
+        print("get_playlist_items:", [item["title"] for item in inside["items"]], "| total:", inside["total_in_playlist"])
+
+    talk = comments.list_video_comments("jNQXAC9IVRw", 2, "relevance", "", "")
+    print("list_video_comments:", [(c["author"], c["reply_count"]) for c in talk["comments"]])
+    replied = [c for c in talk["comments"] if c["reply_count"]]
+    if replied:
+        answers = comments.get_comment_replies(replied[0]["id"], 2, "")
+        print("get_comment_replies:", len(answers["replies"]), "replies")
+
+    kinds = charts.list_video_categories("IN")
+    print("list_video_categories:", len(kinds["categories"]), "categories, first:", kinds["categories"][0]["name"])
+    popular = charts.list_most_popular("IN", "", 3, "")
+    print("list_most_popular:", [video["title"] for video in popular["videos"]])
+
+    print("quota:", client.get_quota_report()["units_used_since_connector_started"], "units")
+
+
+if __name__ == "__main__":
+    main()

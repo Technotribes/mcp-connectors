@@ -1,0 +1,92 @@
+import sys
+
+from mcp.server.mcpserver import MCPServer
+
+import server_instructions
+from tool_labels import READ_ONLY
+from youtube_api import channels, charts, client, comments, playlists, search, videos
+
+mcp = MCPServer("youtube-connector", instructions=server_instructions.TEXT)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def search_videos(query: str = "", kind: str = "video", max_results: int = 10, order: str = "relevance",
+                  published_after: str = "", published_before: str = "", region_code: str = "",
+                  language: str = "", duration: str = "any", channel_id: str = "", page_token: str = "") -> dict:
+    """Search YouTube. Costs 100 quota units per call, so use it sparingly. kind: video, channel or playlist. order: relevance, date, rating, title, videoCount or viewCount. published_after and published_before look like 2026-12-01. region_code is a country code such as IN. language is a code such as en or hi. duration (videos only): short (under 4 minutes), medium (4 to 20) or long (over 20). channel_id limits the search to one channel. max_results: 1 to 50. Use next_page_token as page_token for the next page."""
+    return search.search(query, kind, max_results, order, published_after, published_before,
+                         region_code, language, duration, channel_id, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_videos(video_ids: list[str]) -> dict:
+    """Get details of up to 50 videos at once: title, channel, publish date, length, views, likes, comment count, description and tags. Costs about 1 quota unit. Each item can be a video ID or a YouTube link."""
+    return videos.get_videos(video_ids)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_channel(channel: str) -> dict:
+    """Get details of a channel: name, handle, description, country, subscribers, video count and total views. channel can be a channel ID (starts with UC), an @handle or a channel link. Costs 1 quota unit."""
+    return channels.get_channel(channel)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_channel_uploads(channel: str, max_results: int = 20, with_stats: bool = False, page_token: str = "") -> dict:
+    """List the latest videos uploaded by a channel, newest first. Much cheaper than search (about 1 to 3 quota units). channel can be a channel ID, an @handle or a channel link. with_stats adds views, likes, comments and length for each video. max_results: 1 to 50. Use next_page_token as page_token for older videos."""
+    return channels.get_channel_uploads(channel, max_results, with_stats, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_channel_playlists(channel: str, max_results: int = 25, page_token: str = "") -> dict:
+    """List the public playlists of a channel with their video counts. channel can be a channel ID, an @handle or a channel link. Costs about 1 to 2 quota units. max_results: 1 to 50."""
+    return playlists.list_channel_playlists(channel, max_results, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_playlist_items(playlist: str, max_results: int = 25, page_token: str = "") -> dict:
+    """List the videos inside a playlist, in order. playlist can be a playlist ID or a playlist link. Costs 1 quota unit. max_results: 1 to 50. Use next_page_token as page_token for the next page. Use get_videos on the ids if you need views or likes."""
+    return playlists.get_playlist_items(playlist, max_results, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_video_comments(video: str, max_results: int = 20, order: str = "relevance",
+                        search_text: str = "", page_token: str = "") -> dict:
+    """Read the public top-level comments of a video. video can be a video ID or a link. order: relevance (top comments) or time (newest). search_text keeps only comments that contain those words. Each comment shows reply_count; use get_comment_replies with the comment id to read the replies. Costs 1 quota unit. max_results: 1 to 100. Comments can be turned off by the owner."""
+    return comments.list_video_comments(video, max_results, order, page_token, search_text)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_comment_replies(comment_id: str, max_results: int = 20, page_token: str = "") -> dict:
+    """Read the replies to one comment. comment_id is the id from list_video_comments. Costs 1 quota unit. max_results: 1 to 100."""
+    return comments.get_comment_replies(comment_id, max_results, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_video_categories(region_code: str = "US") -> dict:
+    """List YouTube video categories (such as Music or Gaming) with their ids for a country. region_code is a country code such as IN or US. Costs 1 quota unit."""
+    return charts.list_video_categories(region_code)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_most_popular(region_code: str = "US", category_id: str = "", max_results: int = 20, page_token: str = "") -> dict:
+    """List the videos that are most popular on YouTube right now in a country. region_code is a country code such as IN. category_id (optional) comes from list_video_categories. Costs 1 quota unit. max_results: 1 to 50."""
+    return charts.list_most_popular(region_code, category_id, max_results, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_quota_estimate() -> dict:
+    """Show how many YouTube quota units this connector has used since it started, and the daily limit of 10,000 per key."""
+    return client.get_quota_report()
+
+
+def main():
+    # Claude Desktop starts the server with --stdio
+    # Without it, the server runs on port 8013 for the Inspector
+    if "--stdio" in sys.argv:
+        mcp.run(transport="stdio")
+    else:
+        mcp.run(transport="streamable-http", host="127.0.0.1", port=8013)
+
+
+if __name__ == "__main__":
+    main()

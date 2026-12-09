@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-mcp"
+version = "0.1.0"
+description = "Unofficial read-only MCP connector for YouTube"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.3.0",
+    "httpx==0.29.0",
+    "python-dotenv==1.2.4",
+]
+
+# the command that starts the server
+[project.scripts]
+youtube-mcp = "server:main"
+
+# which files go into the package
+[tool.setuptools]
+py-modules = [
+    "server",
+    "server_instructions",
+    "tool_labels",
+]
+packages = ["youtube_api"]
