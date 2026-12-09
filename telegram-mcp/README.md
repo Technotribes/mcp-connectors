@@ -35,7 +35,7 @@ If you prefer to edit the config file yourself, use the manual setup below.
   "args": [
     "--refresh-package", "telegram-mcp",
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors#subdirectory=telegram-mcp",
+    "git+https://github.com/AkshitMunjal/mcp-connectors@telegram-v0.4.1#subdirectory=telegram-mcp",
     "telegram-mcp",
     "--stdio"
   ],

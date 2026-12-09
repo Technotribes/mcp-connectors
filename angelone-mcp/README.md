@@ -131,7 +131,7 @@ Add this inside `"mcpServers"` and put in your own four values:
   "command": "uvx",
   "args": [
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors@angelone-v0.1.0#subdirectory=angelone-mcp",
+    "git+https://github.com/AkshitMunjal/mcp-connectors@angelone-v0.1.1#subdirectory=angelone-mcp",
     "angelone-mcp",
     "--stdio"
   ],

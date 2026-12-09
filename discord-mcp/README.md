@@ -143,7 +143,7 @@ Make a copy of the file first. If it is empty, paste all of this:
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/AkshitMunjal/mcp-connectors@v0.1.0#subdirectory=discord-mcp",
+        "git+https://github.com/AkshitMunjal/mcp-connectors@discord-v0.1.1#subdirectory=discord-mcp",
         "discord-mcp",
         "--stdio"
       ],
@@ -259,9 +259,9 @@ To switch a group on, set its value to `"true"` and restart Claude.
 
 ## Updating
 
-The config above is pinned to a version (`@v0.1.0`), so nothing changes without you. To update, change the version number to a newer one and restart Claude.
+The config above is pinned to a version (`@discord-v0.1.1`), so nothing changes without you. To update, change the version number to a newer one and restart Claude.
 
-If you remove `@v0.1.0`, you follow the latest code, which may include unfinished changes.
+If you remove `@discord-v0.1.1`, you follow the latest code, which may include unfinished changes.
 
 A new version may need new bot permissions. Add them in **Server Settings > Roles**.
 
