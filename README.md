@@ -8,6 +8,23 @@ Unofficial MCP connectors for popular platforms that have no official MCP server
 | Angel One | Read your account and share prices (read-only) | [Guide](angelone-mcp/README.md) |
 | Telegram | Messages, media, polls and group management through your own bot | [Guide](telegram-mcp/README.md) |
 
+## One-click install
+
+You need Claude Desktop. You do not need to edit any files or install Python.
+
+| Connector | Download |
+| --- | --- |
+| Telegram (96 tools) | [telegram-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/telegram-connector.mcpb) |
+| Discord (32 tools) | [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb) |
+| Angel One, read-only (23 tools) | [angelone-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/angelone-connector.mcpb) |
+
+1. Download the file for the connector you want.
+2. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
+3. Click **Install**, paste your own token or key, and click **Save**.
+4. Turn the extension on and start a new chat.
+
+Each connector's folder has a README with the steps to get your token or key.
+
 ## Install the skills
 
 Each connector has a skill that teaches Claude how to use its tools well and safely. The skills are free. You still need the connector itself, set up from its guide in the table above.

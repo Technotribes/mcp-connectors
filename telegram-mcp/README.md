@@ -9,6 +9,18 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 - "Look at the last photo in the group and tell me what is in it"
 - "Search saved messages for invoice"
 
+## One-click install (easiest)
+
+You need Claude Desktop. You do not need to edit any files.
+
+1. In Telegram, open **@BotFather**, send `/newbot`, and copy the token it gives you.
+2. Download [telegram-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/telegram-connector.mcpb).
+3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
+4. Click **Install**, paste your bot token, and click **Save**. Leave **Extra tool groups** as `all`, or type `none` to keep only the basic tools.
+5. Turn the extension on, start a new chat, and ask: `Show my bot profile`.
+
+If you prefer to edit the config file yourself, use the manual setup below.
+
 ## Setup
 
 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/).

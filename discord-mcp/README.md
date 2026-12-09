@@ -14,7 +14,8 @@ It runs on your computer. Your bot token stays with you.
 
 - [What you can do](#what-you-can-do)
 - [Before you start](#before-you-start)
-- [Setup](#setup)
+- [One-click install](#one-click-install-easiest)
+- [Manual setup](#setup)
 - [Things to ask](#things-to-ask)
 - [All tools](#all-tools)
 - [Safety](#safety)
@@ -47,6 +48,20 @@ You need:
 Everything here is free. Setup has been tested on Windows. The steps for macOS and Linux follow the same pattern but are not yet tested.
 
 If this repository is private, you also need to be added to it and be signed in to GitHub in Git.
+
+## One-click install (easiest)
+
+You need Claude Desktop. You do not need to edit any files or install Python.
+
+1. Create your bot and invite it to your server. This is Step 2 and Step 3 in the manual setup below.
+2. Download [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb).
+3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
+4. Click **Install** and paste your bot token. The two switches are off by default:
+   - **Switch on manage tools** lets Claude create and edit channels, roles and events.
+   - **Switch on delete and moderation tools** lets Claude delete messages and time out, kick or ban members.
+5. Click **Save**, turn the extension on, start a new chat, and ask: `List the channels in my server`.
+
+If you prefer to edit the config file yourself, use the manual setup below.
 
 ## Setup
 

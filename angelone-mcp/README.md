@@ -8,7 +8,8 @@ This is an unofficial connector. It is not made or endorsed by Angel One. It run
 
 - [What you can do](#what-you-can-do)
 - [Before you start](#before-you-start)
-- [Setup](#setup)
+- [One-click install](#one-click-install-easiest)
+- [Manual setup](#setup)
 - [All tools](#all-tools)
 - [Safety and privacy](#safety-and-privacy)
 - [Troubleshooting](#troubleshooting)
@@ -49,6 +50,18 @@ You need:
 - [Claude Desktop](https://claude.ai/download)
 - [Git](https://git-scm.com/downloads)
 - `uv` (installed in step 1)
+
+## One-click install (easiest)
+
+You need Claude Desktop. You do not need to edit any files or install Python.
+
+1. Turn on TOTP and create a SmartAPI app. This is Step 2 and Step 3 in the manual setup below.
+2. Download [angelone-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/angelone-connector.mcpb).
+3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
+4. Click **Install** and fill in the four boxes: client ID, PIN, TOTP secret and SmartAPI key. They stay on your computer.
+5. Click **Save**, turn the extension on, start a new chat, and ask: `Show my funds`.
+
+If you prefer to edit the config file yourself, use the manual setup below.
 
 ## Setup
 
