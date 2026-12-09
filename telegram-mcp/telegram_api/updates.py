@@ -6,7 +6,7 @@ from telegram_api import store
 from telegram_api.access import is_allowed
 from telegram_api.client import call_telegram
 
-UPDATE_TYPES = ["message", "edited_message", "channel_post", "edited_channel_post", "my_chat_member"]
+UPDATE_TYPES = ["message", "edited_message", "channel_post", "edited_channel_post", "my_chat_member", "chat_join_request"]
 FILE_KINDS = ["animation", "audio", "document", "video", "video_note", "voice", "sticker"]
 OTHER_KINDS = ["poll", "location", "venue", "contact", "dice"]
 
@@ -81,6 +81,13 @@ def describe(message):
     }
 
 
+def describe_join_request(request):
+    """A person asking to join. Kept until it is approved or declined."""
+    person = request["from"]
+    name = " ".join(filter(None, [person.get("first_name"), person.get("last_name")]))
+    return (request["chat"]["id"], person["id"], name)
+
+
 def collect_new_messages():
     """Fetch waiting updates, save them and return the new messages."""
     new_rows = []
@@ -106,7 +113,12 @@ def collect_new_messages():
                     if not is_allowed(chat["id"], chat.get("username")):
                         continue
                     store.save_chat(database, chat)
-                    if update_type != "my_chat_member":
+                    if update_type == "chat_join_request":
+                        database.execute(
+                            "INSERT OR REPLACE INTO join_requests VALUES (?, ?, ?)",
+                            describe_join_request(item),
+                        )
+                    elif update_type != "my_chat_member":
                         row = describe(item)
                         store.save_message(database, row)
                         new_rows.append(row)
@@ -115,4 +127,4 @@ def collect_new_messages():
                 (updates[-1]["update_id"] + 1,),
             )
 
-    return [store.readable(row) for row in new_rows]
+    return [store.readable(row) for row in new_rows] + store.pending_join_requests()

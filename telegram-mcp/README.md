@@ -39,6 +39,7 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 
 | Name | What it does |
 |---|---|
+| `TELEGRAM_EXTRA_TOOLS` | Switches on tool groups that are off: `manage`, `topics`, `moderation` (comma separated) or `all`. |
 | `TELEGRAM_ALLOWED_CHATS` | Comma separated chat ids the connector may use. Empty means all chats. |
 | `TELEGRAM_FILES_DIR` | Folder for files to send and downloads. Default: `TelegramFiles` in your user folder. |
 | `TELEGRAM_DATA_DIR` | Folder for saved messages. Default: `.telegram-mcp` in your user folder. |
@@ -55,6 +56,8 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 | search_saved_messages | Search saved message text |
 | get_chat | Chat details |
 | get_chat_admins | Administrators |
+| find_known_member | Find a person's id by name (people the connector has seen) |
+
 | get_member | One member's status |
 | get_member_count | Number of members |
 | get_user_photos | A user's profile photos |
@@ -96,6 +99,28 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 | edit_message_text, edit_message_caption, edit_message_media, edit_message_buttons | Change a message the bot sent |
 | react_to_message | Emoji reaction |
 | pin_message, unpin_message, unpin_all_messages | Pins (needs the Pin messages right in groups) |
+
+## Extra tools (off by default)
+
+These change or remove things for other people. Switch on only what you need with `TELEGRAM_EXTRA_TOOLS`, keep them on "Needs approval", and make the bot an admin with only the rights it needs.
+
+| Group | Tools | Bot admin right |
+|---|---|---|
+| `manage` | set_chat_title, set_chat_description, set_chat_photo, delete_chat_photo | Change group info |
+| `manage` | create_invite_link, edit_invite_link, revoke_invite_link, approve_join_request, decline_join_request | Invite users via link |
+| `manage` | set_member_tag | Edit member tags |
+| `manage` | set_admin_title | Add new admins |
+| `manage` | set_group_sticker_set, delete_group_sticker_set | Change group info (some large supergroups only) |
+| `topics` | create_topic, edit_topic, close_topic, reopen_topic, delete_topic, unpin_topic_messages, manage_general_topic | Manage topics (the group must have Topics on) |
+| `moderation` | ban_member, unban_member, restrict_member, set_chat_permissions, ban_sender_chat, unban_sender_chat | Ban users |
+| `moderation` | promote_member | Add new admins |
+| `moderation` | delete_messages, remove_reactions | Delete messages |
+| `moderation` | leave_chat | None |
+
+**Tested on real Telegram:** every tool above except the five below.
+**Not tested live:** `set_group_sticker_set` and `delete_group_sticker_set` (Telegram allows sticker sets only in large groups), `ban_sender_chat` and `unban_sender_chat` (need a channel posting in the group), and `leave_chat`.
+
+**Risky:** delete_topic removes all messages in the topic, delete_messages cannot be undone, a ban without minutes is permanent, and leave_chat needs someone to add the bot again.
 
 ## Safety and privacy
 

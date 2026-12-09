@@ -31,6 +31,9 @@ def open_database():
             "CREATE TABLE IF NOT EXISTS chats (chat_id PRIMARY KEY, type, title, username)"
         )
         database.execute("CREATE TABLE IF NOT EXISTS settings (name PRIMARY KEY, value)")
+        database.execute(
+            "CREATE TABLE IF NOT EXISTS join_requests (chat_id, user_id, name, PRIMARY KEY (chat_id, user_id))"
+        )
         yield database
         database.commit()
     finally:
@@ -58,10 +61,48 @@ def readable(row):
     return message
 
 
+def pending_join_requests():
+    with open_database() as database:
+        rows = database.execute("SELECT * FROM join_requests").fetchall()
+    return [{"kind": "join_request", **dict(row)} for row in rows if is_allowed(row["chat_id"])]
+
+
+def remove_join_request(chat_id, user_id):
+    with open_database() as database:
+        database.execute(
+            "DELETE FROM join_requests WHERE chat_id = ? AND user_id = ?", (chat_id, user_id)
+        )
+
+
 def list_chats():
     with open_database() as database:
         rows = database.execute("SELECT * FROM chats ORDER BY title").fetchall()
     return [dict(row) for row in rows if is_allowed(row["chat_id"], row["username"])]
+
+
+def find_people(name, chat_id=None):
+    """People seen in saved messages whose name contains the given words."""
+    safe = name.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    query = (
+        "SELECT sender_id, sender, chat_id FROM messages "
+        "WHERE sender_id > 0 AND sender LIKE ? ESCAPE '\\'"
+    )
+    values = [f"%{safe}%"]
+    if chat_id is not None:
+        query += " AND chat_id = ?"
+        values.append(chat_id)
+    people = {}
+    with open_database() as database:
+        for row in database.execute(query, values):
+            if is_allowed(row["chat_id"]):
+                person = people.setdefault(
+                    row["sender_id"], {"user_id": row["sender_id"], "name": row["sender"], "chat_ids": []}
+                )
+                if row["chat_id"] not in person["chat_ids"]:
+                    person["chat_ids"].append(row["chat_id"])
+    found = list(people.values())
+    found.sort(key=lambda person: person["name"].lower() != name.strip().lower())  # exact name first
+    return found
 
 
 def find_messages(chat_id=None, words=None, limit=30):
