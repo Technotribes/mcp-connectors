@@ -1,6 +1,7 @@
 """Public comments on a video and the replies to a comment."""
 from mcp.server.mcpserver.exceptions import ToolError
 
+from youtube_api.channels import channel_id_of
 from youtube_api.client import call_youtube
 from youtube_api.formatting import read_video_id, to_number, trim_text
 
@@ -60,3 +61,28 @@ def get_comment_replies(comment_id, max_results, page_token):
         "replies": [tidy_comment(item) for item in data.get("items", [])],
         "next_page_token": data.get("nextPageToken"),
     }
+
+
+def list_channel_comments(channel, max_results, order, search_text, page_token):
+    if order not in ORDERS:
+        raise ToolError(f"order must be one of: {', '.join(ORDERS)}")
+    if not 1 <= max_results <= 100:
+        raise ToolError("max_results must be between 1 and 100.")
+    params = {
+        "part": "snippet",
+        "allThreadsRelatedToChannelId": channel_id_of(channel),
+        "maxResults": max_results,
+        "order": order,
+        "textFormat": "plainText",
+        "searchTerms": search_text.strip(),
+        "pageToken": page_token.strip(),
+    }
+    data = call_youtube("commentThreads", params, cost=1)
+    threads = []
+    for item in data.get("items", []):
+        top = item.get("snippet", {})
+        comment = tidy_comment(top.get("topLevelComment", {}))
+        comment["reply_count"] = to_number(top.get("totalReplyCount"))
+        comment["video_id"] = top.get("videoId")
+        threads.append(comment)
+    return {"comments": threads, "next_page_token": data.get("nextPageToken")}

@@ -118,6 +118,37 @@ def list_languages() -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+def get_video_live_details(video: str) -> dict:
+    """For a live or scheduled stream (or one that ended), show the scheduled start, actual start and end time, and how many people are watching now. video can be a video ID or a link. For an ordinary video it says it is not a live stream. Costs 1 quota unit."""
+    return videos.get_video_live_details(video)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_video_extras(video: str) -> dict:
+    """Show extra details of a video: privacy, license, whether it can be embedded, made for kids, language, topics and recording date. video can be a video ID or a link. Costs 1 quota unit."""
+    return videos.get_video_extras(video)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_video_thumbnails(video: str) -> dict:
+    """Give the links of a video's thumbnail pictures in each size. It only gives links; nothing is downloaded. video can be a video ID or a link. Costs 1 quota unit."""
+    return videos.get_video_thumbnails(video)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_channel_branding(channel: str) -> dict:
+    """Show a channel's keywords, avatar and banner picture links, trailer video, topics and kids setting. channel can be a channel ID, an @handle or a link. Costs about 1 to 2 quota units."""
+    return channel_api.get_channel_branding(channel)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_channel_comments(channel: str, max_results: int = 20, order: str = "time",
+                          search_text: str = "", page_token: str = "") -> dict:
+    """Read public comments across all the videos of a channel, each with the video_id it was written on. order: time (newest) or relevance. search_text keeps only comments that contain those words. max_results: 1 to 100. Costs about 1 to 2 quota units. Comments on videos with comments turned off are not included."""
+    return comments.list_channel_comments(channel, max_results, order, search_text, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
 def get_quota_estimate() -> dict:
     """Show how many YouTube quota units this connector has used since it started, and the daily limit of 10,000 per key."""
     return client.get_quota_report()

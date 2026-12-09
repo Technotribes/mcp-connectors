@@ -1,4 +1,5 @@
 """Small helpers that tidy YouTube values and read links."""
+import html
 import re
 from urllib.parse import parse_qs, urlparse
 
@@ -38,7 +39,7 @@ def channel_link(channel_id):
 
 
 def trim_text(text, limit):
-    text = text or ""
+    text = html.unescape(text or "")
     if len(text) <= limit:
         return text
     return text[:limit].rstrip() + "..."
@@ -98,3 +99,8 @@ def to_start_of_day(date_text):
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_text):
         raise ToolError("Dates must look like 2026-12-01.")
     return date_text + "T00:00:00Z"
+
+
+def clean_text(text):
+    """YouTube sends titles from search and playlists with HTML codes such as &#39;. Turn them into plain text."""
+    return html.unescape(text) if text else text

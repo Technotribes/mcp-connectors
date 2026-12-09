@@ -2,7 +2,7 @@
 from mcp.server.mcpserver.exceptions import ToolError
 
 from youtube_api.client import call_youtube
-from youtube_api.formatting import channel_link, read_channel, to_number, trim_text, video_link
+from youtube_api.formatting import channel_link, clean_text, read_channel, to_number, trim_text, video_link
 from youtube_api.videos import get_videos
 
 NOT_FOUND_TEXT = "No channel found. Use search_videos with kind channel to find it."
@@ -142,7 +142,7 @@ def get_channel_uploads(channel, max_results, with_stats, page_token):
         video_id = item.get("contentDetails", {}).get("videoId")
         uploads.append({
             "id": video_id,
-            "title": item.get("snippet", {}).get("title"),
+            "title": clean_text(item.get("snippet", {}).get("title")),
             "published_at": item.get("contentDetails", {}).get("videoPublishedAt"),
             "link": video_link(video_id),
         })
@@ -151,3 +151,25 @@ def get_channel_uploads(channel, max_results, with_stats, page_token):
         by_id = {video["id"]: video for video in details["videos"]}
         uploads = [by_id.get(upload["id"], upload) for upload in uploads]
     return {"uploads": uploads, "next_page_token": data.get("nextPageToken")}
+
+
+def get_channel_branding(channel):
+    item = find_channel(channel, "snippet,brandingSettings,topicDetails,status")
+    snippet = item.get("snippet", {})
+    branding = item.get("brandingSettings", {})
+    channel_part = branding.get("channel", {})
+    avatars = snippet.get("thumbnails", {})
+    avatar = (avatars.get("high") or avatars.get("medium") or avatars.get("default") or {}).get("url")
+    return {
+        "id": item.get("id"),
+        "title": snippet.get("title"),
+        "keywords": channel_part.get("keywords"),
+        "default_language": snippet.get("defaultLanguage") or channel_part.get("defaultLanguage"),
+        "avatar_url": avatar,
+        "banner_url": branding.get("image", {}).get("bannerExternalUrl"),
+        "trailer_video_id": channel_part.get("unsubscribedTrailer"),
+        "topics": [link.rstrip("/").split("/")[-1].replace("_", " ") for link in item.get("topicDetails", {}).get("topicCategories", [])],
+        "made_for_kids": item.get("status", {}).get("madeForKids"),
+        "privacy": item.get("status", {}).get("privacyStatus"),
+        "link": channel_link(item.get("id")),
+    }

@@ -2,7 +2,7 @@
 from mcp.server.mcpserver.exceptions import ToolError
 
 from youtube_api.client import call_youtube
-from youtube_api.formatting import channel_link, to_start_of_day, trim_text, video_link
+from youtube_api.formatting import channel_link, clean_text, to_start_of_day, trim_text, video_link
 
 SEARCH_COST = 100
 KINDS = ["video", "channel", "playlist"]
@@ -27,8 +27,8 @@ def tidy_result(item):
     return {
         "type": kind,
         "id": item_id,
-        "title": snippet.get("title"),
-        "channel": snippet.get("channelTitle"),
+        "title": clean_text(snippet.get("title")),
+        "channel": clean_text(snippet.get("channelTitle")),
         "channel_id": snippet.get("channelId"),
         "published_at": snippet.get("publishedAt"),
         "description": trim_text(snippet.get("description"), 300),

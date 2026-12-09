@@ -45,3 +45,75 @@ def get_videos(video_ids, short=False):
         "videos": videos,
         "not_found": [video_id for video_id in ids if video_id not in found],
     }
+
+
+def get_one_video(video, parts):
+    """Ask for one video with the given parts. Returns the raw item."""
+    video_id = read_video_id(video)
+    data = call_youtube("videos", {"part": parts, "id": video_id}, cost=1)
+    items = data.get("items") or []
+    if not items:
+        raise ToolError("Video not found. It may be private or deleted.")
+    return items[0]
+
+
+def get_video_live_details(video):
+    item = get_one_video(video, "snippet,liveStreamingDetails")
+    live = item.get("liveStreamingDetails")
+    result = {
+        "id": item.get("id"),
+        "title": item.get("snippet", {}).get("title"),
+        "live_status": item.get("snippet", {}).get("liveBroadcastContent"),
+        "link": video_link(item.get("id")),
+    }
+    if not live:
+        result["is_live_or_was_live"] = False
+        return result
+    result.update({
+        "is_live_or_was_live": True,
+        "scheduled_start": live.get("scheduledStartTime"),
+        "actual_start": live.get("actualStartTime"),
+        "actual_end": live.get("actualEndTime"),
+        "watching_now": to_number(live.get("concurrentViewers")),
+    })
+    return result
+
+
+def last_part(link):
+    """A topic link such as https://en.wikipedia.org/wiki/Music becomes Music."""
+    return link.rstrip("/").split("/")[-1].replace("_", " ")
+
+
+def get_video_extras(video):
+    item = get_one_video(video, "snippet,status,topicDetails,recordingDetails")
+    status = item.get("status", {})
+    topics = item.get("topicDetails", {})
+    recording = item.get("recordingDetails", {})
+    return {
+        "id": item.get("id"),
+        "title": item.get("snippet", {}).get("title"),
+        "privacy": status.get("privacyStatus"),
+        "license": status.get("license"),
+        "can_be_embedded": status.get("embeddable"),
+        "made_for_kids": status.get("madeForKids"),
+        "public_stats_visible": status.get("publicStatsViewable"),
+        "default_language": item.get("snippet", {}).get("defaultLanguage"),
+        "audio_language": item.get("snippet", {}).get("defaultAudioLanguage"),
+        "topics": [last_part(link) for link in topics.get("topicCategories", [])],
+        "recording_date": recording.get("recordingDate"),
+        "recording_place": recording.get("locationDescription"),
+        "link": video_link(item.get("id")),
+    }
+
+
+def get_video_thumbnails(video):
+    item = get_one_video(video, "snippet")
+    sizes = item.get("snippet", {}).get("thumbnails", {})
+    return {
+        "id": item.get("id"),
+        "title": item.get("snippet", {}).get("title"),
+        "thumbnails": {
+            name: {"url": size.get("url"), "width": size.get("width"), "height": size.get("height")}
+            for name, size in sizes.items()
+        },
+    }

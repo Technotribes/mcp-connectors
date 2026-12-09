@@ -1,6 +1,6 @@
 """Calls each YouTube tool once with your real key and prints a short summary.
 
-Uses about 220 quota units. It never prints your API key.
+Uses about 230 quota units. It never prints your API key.
 """
 import sys
 from pathlib import Path
@@ -56,6 +56,19 @@ def main():
     live = search.find_live_streams("", "live", 2, "IN", "", "")
     print("find_live_streams:", [item["title"] for item in live["results"]])
     print("list_regions:", len(charts.list_regions()["regions"]), "| list_languages:", len(charts.list_languages()["languages"]))
+
+    live_info = videos.get_video_live_details("jNQXAC9IVRw")
+    print("get_video_live_details:", live_info["title"], "| live or was live:", live_info["is_live_or_was_live"])
+    if live["results"]:
+        stream = videos.get_video_live_details(live["results"][0]["id"])
+        print("  on a real stream:", stream.get("live_status"), "| watching now:", stream.get("watching_now"))
+    extras = videos.get_video_extras("jNQXAC9IVRw")
+    print("get_video_extras:", extras["license"], "| embeddable:", extras["can_be_embedded"], "| topics:", extras["topics"])
+    print("get_video_thumbnails:", list(videos.get_video_thumbnails("jNQXAC9IVRw")["thumbnails"].keys()))
+    brand = channels.get_channel_branding("@Google")
+    print("get_channel_branding:", brand["title"], "| banner:", bool(brand["banner_url"]), "| topics:", brand["topics"][:3])
+    chat = comments.list_channel_comments("@Google", 2, "time", "", "")
+    print("list_channel_comments:", [(c["author"], c["video_id"]) for c in chat["comments"]])
 
     print("quota:", client.get_quota_report()["units_used_since_connector_started"], "units")
 

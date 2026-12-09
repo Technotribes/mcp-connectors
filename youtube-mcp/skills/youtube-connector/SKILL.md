@@ -36,6 +36,8 @@ Each key has 10,000 units a day. YouTube charges per request:
 - Most popular: list_video_categories gives category ids for a country, then list_most_popular can filter by one.
 - Many channels at once: get_channels takes up to 50. Playlist details are in get_playlist; its videos are in get_playlist_items.
 - list_channel_sections shows how a channel's home page is arranged. list_subscriptions works only if the owner made subscriptions public; if it says private, accept that.
+- get_video_live_details shows scheduled time and viewers for streams; find them first with find_live_streams. get_video_extras gives license, privacy and topics. get_video_thumbnails and get_channel_branding return picture links only; give the links, never claim to have downloaded or looked at the pictures.
+- list_channel_comments reads comments across a channel's videos; each comment has the video_id it was written on.
 - list_regions and list_languages give the valid codes for region_code and language settings.
 - Always give the link of each video or channel you mention.
 

@@ -5,7 +5,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from youtube_api.channels import find_channel
 from youtube_api.client import call_youtube
-from youtube_api.formatting import split_link, to_number, trim_text, video_link
+from youtube_api.formatting import clean_text, split_link, to_number, trim_text, video_link
 from youtube_api.formatting import read_channel
 from urllib.parse import parse_qs
 
@@ -44,7 +44,7 @@ def list_channel_playlists(channel, max_results, page_token):
         snippet = item.get("snippet", {})
         playlists.append({
             "id": item.get("id"),
-            "title": snippet.get("title"),
+            "title": clean_text(snippet.get("title")),
             "description": trim_text(snippet.get("description"), 300),
             "video_count": to_number(item.get("contentDetails", {}).get("itemCount")),
             "published_at": snippet.get("publishedAt"),
@@ -70,7 +70,7 @@ def get_playlist_items(playlist, max_results, page_token):
         items.append({
             "position": snippet.get("position"),
             "id": video_id,
-            "title": snippet.get("title"),
+            "title": clean_text(snippet.get("title")),
             "channel": snippet.get("videoOwnerChannelTitle"),
             "published_at": item.get("contentDetails", {}).get("videoPublishedAt"),
             "link": video_link(video_id),
@@ -92,7 +92,7 @@ def get_playlist(playlist):
     snippet = item.get("snippet", {})
     return {
         "id": item.get("id"),
-        "title": snippet.get("title"),
+        "title": clean_text(snippet.get("title")),
         "description": trim_text(snippet.get("description"), 1000),
         "channel": snippet.get("channelTitle"),
         "channel_id": snippet.get("channelId"),
