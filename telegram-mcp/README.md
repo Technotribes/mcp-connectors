@@ -39,7 +39,7 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 
 | Name | What it does |
 |---|---|
-| `TELEGRAM_EXTRA_TOOLS` | Switches on tool groups that are off: `manage`, `topics`, `moderation` (comma separated) or `all`. |
+| `TELEGRAM_EXTRA_TOOLS` | Switches on tool groups that are off: `manage`, `topics`, `moderation`, `profile`, `stickers` (comma separated) or `all`. |
 | `TELEGRAM_ALLOWED_CHATS` | Comma separated chat ids the connector may use. Empty means all chats. |
 | `TELEGRAM_FILES_DIR` | Folder for files to send and downloads. Default: `TelegramFiles` in your user folder. |
 | `TELEGRAM_DATA_DIR` | Folder for saved messages. Default: `.telegram-mcp` in your user folder. |
@@ -117,10 +117,23 @@ These change or remove things for other people. Switch on only what you need wit
 | `moderation` | delete_messages, remove_reactions | Delete messages |
 | `moderation` | leave_chat | None |
 
-**Tested on real Telegram:** every tool above except the five below.
+### Bot profile (`profile`) and stickers (`stickers`)
+
+| Group | Tools | Notes |
+|---|---|---|
+| `profile` | get_bot_profile | Name, descriptions, commands |
+| `profile` | set_bot_name, set_bot_description, set_bot_short_description | Changes what everyone sees; Telegram limits how often the name can change |
+| `profile` | set_bot_commands, delete_bot_commands | Only the menu; the bot does not answer commands by itself |
+| `profile` | set_bot_photo, remove_bot_photo | JPG from the files folder |
+| `profile` | set_default_admin_rights | A suggestion shown when someone adds the bot as admin |
+| `stickers` | get_sticker_set | List a set's stickers and their ids |
+| `stickers` | create_sticker_set, add_sticker, replace_sticker, delete_sticker, move_sticker | The set owner (`user_id`) must have started the bot. Names get `_by_<bot username>` added automatically |
+| `stickers` | set_sticker_emojis, set_sticker_keywords, set_sticker_set_title, set_sticker_set_thumbnail, delete_sticker_set | Sticker files: .png or .webp 512x512 (static), .tgs (animated), .webm (video) |
+
+**Tested on real Telegram:** every tool above except the five below. The profile and sticker tools were all tested.
 **Not tested live:** `set_group_sticker_set` and `delete_group_sticker_set` (Telegram allows sticker sets only in large groups), `ban_sender_chat` and `unban_sender_chat` (need a channel posting in the group), and `leave_chat`.
 
-**Risky:** delete_topic removes all messages in the topic, delete_messages cannot be undone, a ban without minutes is permanent, and leave_chat needs someone to add the bot again.
+**Risky:** delete_sticker_set is permanent, delete_topic removes all messages in the topic, delete_messages cannot be undone, a ban without minutes is permanent, and leave_chat needs someone to add the bot again.
 
 ## Safety and privacy
 

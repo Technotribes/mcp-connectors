@@ -4,9 +4,12 @@ import os
 
 import group_tools
 import moderation_tools
+import profile_tools
+import sticker_tools
 import topic_tools
 
-GROUPS = {"manage": group_tools, "topics": topic_tools, "moderation": moderation_tools}
+GROUPS = {"manage": group_tools, "topics": topic_tools, "moderation": moderation_tools,
+          "profile": profile_tools, "stickers": sticker_tools}
 
 
 def register(mcp):

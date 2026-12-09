@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "telegram-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Telegram MCP connector"
 requires-python = ">=3.10"
 dependencies = [
@@ -17,5 +17,5 @@ dependencies = [
 telegram-mcp = "server:main"
 
 [tool.setuptools]
-py-modules = ["server", "tool_labels", "media_tools", "interactive_tools", "edit_tools", "extras", "group_tools", "topic_tools", "moderation_tools"]
+py-modules = ["server", "tool_labels", "media_tools", "interactive_tools", "edit_tools", "extras", "group_tools", "topic_tools", "moderation_tools", "profile_tools", "sticker_tools"]
 packages = ["telegram_api"]
