@@ -1,0 +1,13 @@
+{
+  "name": "angelone-connector",
+  "displayName": "Angel One Connector",
+  "version": "0.1.1",
+  "description": "Guide for reading your Angel One account and market data (read-only): holdings, funds, prices, options and estimates. Use together with the angelone-connector MCP server.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors"
+}

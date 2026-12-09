@@ -7,11 +7,12 @@ import community_tools
 import danger_tools
 import extra_tools
 import manage_tools
+import server_instructions
 
 from discord_api import channels, members, messages, reactions, roles, servers, threads
 from tool_labels import READ_ONLY, WRITE
 
-mcp = MCPServer("discord-connector")
+mcp = MCPServer("discord-connector", instructions=server_instructions.TEXT)
 
 
 @mcp.tool(annotations=READ_ONLY)

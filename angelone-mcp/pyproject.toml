@@ -21,6 +21,7 @@ angelone-mcp = "server:main"
 [tool.setuptools]
 py-modules = [
     "server",
+    "server_instructions",
     "tool_labels",
 ]
 packages = ["angel_api"]

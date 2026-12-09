@@ -17,5 +17,5 @@ dependencies = [
 telegram-mcp = "server:main"
 
 [tool.setuptools]
-py-modules = ["server", "tool_labels", "media_tools", "interactive_tools", "edit_tools", "extras", "group_tools", "topic_tools", "moderation_tools", "profile_tools", "sticker_tools"]
+py-modules = ["server", "server_instructions", "tool_labels", "media_tools", "interactive_tools", "edit_tools", "extras", "group_tools", "topic_tools", "moderation_tools", "profile_tools", "sticker_tools"]
 packages = ["telegram_api"]

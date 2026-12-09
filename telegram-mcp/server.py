@@ -9,12 +9,13 @@ from mcp.server.mcpserver.exceptions import ToolError
 import edit_tools
 import extras
 import interactive_tools
+import server_instructions
 import media_tools
 from telegram_api import chats, sending, store, updates
 from telegram_api.access import check_chat
 from tool_labels import READ_ONLY, WRITE
 
-mcp = MCPServer("telegram-connector")
+mcp = MCPServer("telegram-connector", instructions=server_instructions.TEXT)
 media_tools.register(mcp)
 interactive_tools.register(mcp)
 edit_tools.register(mcp)

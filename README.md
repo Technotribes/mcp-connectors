@@ -8,6 +8,30 @@ Unofficial MCP connectors for popular platforms that have no official MCP server
 | Angel One | Read your account and share prices (read-only) | [Guide](angelone-mcp/README.md) |
 | Telegram | Messages, media, polls and group management through your own bot | [Guide](telegram-mcp/README.md) |
 
+## Install the skills
+
+Each connector has a skill that teaches Claude how to use its tools well and safely. The skills are free. You still need the connector itself, set up from its guide in the table above.
+
+**Claude Desktop or claude.ai:** open **Settings > Plugins > Add > Add marketplace** and enter:
+
+```
+AkshitMunjal/mcp-connectors
+```
+
+Then install the plugin you want (Telegram, Discord or Angel One).
+
+**Claude Code:**
+
+```
+/plugin marketplace add AkshitMunjal/mcp-connectors
+```
+
+```
+/plugin install telegram-connector@akshit-mcp-connectors
+```
+
+Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others.
+
 ## Safety
 
 - Each connector runs on your own computer with your own bot or account keys. Keys stay in your Claude config and are never sent anywhere else by the connector.

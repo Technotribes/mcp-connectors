@@ -1,0 +1,13 @@
+{
+  "name": "discord-connector",
+  "displayName": "Discord Connector",
+  "version": "0.1.1",
+  "description": "Guide for working with your Discord server through your own bot: read, post, polls, forums, events, roles and moderation. Use together with the discord-connector MCP server.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors"
+}

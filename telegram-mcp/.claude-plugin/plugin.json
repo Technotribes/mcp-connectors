@@ -1,0 +1,13 @@
+{
+  "name": "telegram-connector",
+  "displayName": "Telegram Connector",
+  "version": "0.4.1",
+  "description": "Guide for working with Telegram through your own bot: messages, media, polls, group management, bot profile and sticker sets. Use together with the telegram-connector MCP server.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors"
+}

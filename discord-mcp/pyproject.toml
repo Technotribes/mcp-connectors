@@ -21,6 +21,7 @@ discord-mcp = "server:main"
 [tool.setuptools]
 py-modules = [
     "server",
+    "server_instructions",
     "community_tools",
     "danger_tools",
     "extra_tools",

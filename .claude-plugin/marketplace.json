@@ -1,0 +1,25 @@
+{
+  "name": "akshit-mcp-connectors",
+  "description": "Unofficial MCP connector guides for Telegram, Discord and Angel One",
+  "owner": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "plugins": [
+    {
+      "name": "telegram-connector",
+      "source": "./telegram-mcp",
+      "description": "Guide for working with Telegram through your own bot: messages, media, groups, bot profile and stickers"
+    },
+    {
+      "name": "discord-connector",
+      "source": "./discord-mcp",
+      "description": "Guide for working with your Discord server through your own bot: read, post, polls, forums, roles and moderation"
+    },
+    {
+      "name": "angelone-connector",
+      "source": "./angelone-mcp",
+      "description": "Guide for reading your Angel One account and market data (read-only)"
+    }
+  ]
+}

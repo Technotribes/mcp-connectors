@@ -2,12 +2,13 @@ import sys
 
 from mcp.server.mcpserver import MCPServer
 
+import server_instructions
 from angel_api import (
     account, calculators, derivatives, instruments, market, option_chain, orders, portfolio, sentiment,
 )
 from tool_labels import READ_ONLY
 
-mcp = MCPServer("angelone-connector")
+mcp = MCPServer("angelone-connector", instructions=server_instructions.TEXT)
 
 
 @mcp.tool(annotations=READ_ONLY)
