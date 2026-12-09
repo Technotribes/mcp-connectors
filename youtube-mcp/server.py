@@ -5,7 +5,7 @@ from mcp.server.mcpserver import MCPServer
 import server_instructions
 from tool_labels import READ_ONLY
 from youtube_api import channels as channel_api
-from youtube_api import charts, client, comments, playlists, search, videos
+from youtube_api import charts, client, comments, links, playlists, search, videos
 
 mcp = MCPServer("youtube-connector", instructions=server_instructions.TEXT)
 
@@ -146,6 +146,37 @@ def list_channel_comments(channel: str, max_results: int = 20, order: str = "tim
                           search_text: str = "", page_token: str = "") -> dict:
     """Read public comments across all the videos of a channel, each with the video_id it was written on. order: time (newest) or relevance. search_text keeps only comments that contain those words. max_results: 1 to 100. Costs about 1 to 2 quota units. Comments on videos with comments turned off are not included."""
     return comments.list_channel_comments(channel, max_results, order, search_text, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_channel_videos_between(channel: str, published_after: str = "", published_before: str = "",
+                                with_stats: bool = False, max_videos: int = 100) -> dict:
+    """List the videos a channel uploaded between two dates, newest first. Dates look like 2026-12-01 and both ends are included. Give one or both. with_stats adds views, likes, comments and length. Much cheaper than search: about 1 quota unit per 50 videos. channel can be a channel ID, an @handle or a link. max_videos: 1 to 500."""
+    return channel_api.list_channel_videos_between(channel, published_after, published_before, with_stats, max_videos)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_channel_top_uploads(channel: str, scan_latest: int = 100, top: int = 10) -> dict:
+    """Show the most viewed videos among the latest uploads of a channel, with views, likes, comments and length. scan_latest: how many recent uploads to look at (1 to 500). top: how many to show (1 to 50). It does not rank all videos of the channel, only the ones scanned, and says so. Costs about 2 quota units per 100 videos scanned."""
+    return channel_api.get_channel_top_uploads(channel, scan_latest, top)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_video_chapters(video: str) -> dict:
+    """Show the chapters (timestamps and titles) of a video, read from the timestamp list in its description. video can be a video ID or a link. Costs 1 quota unit."""
+    return videos.get_video_chapters(video)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_comments(comment_ids: list[str]) -> dict:
+    """Look up up to 50 comments by their ids (from list_video_comments or list_channel_comments). Costs 1 quota unit."""
+    return comments.get_comments(comment_ids)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def parse_youtube_link(link: str) -> dict:
+    """Tell what a YouTube link or ID points to (a video, channel or playlist) and give its ID. Uses no quota and makes no request to YouTube."""
+    return links.parse_youtube_link(link)
 
 
 @mcp.tool(annotations=READ_ONLY)

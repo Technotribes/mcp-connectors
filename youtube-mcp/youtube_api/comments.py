@@ -86,3 +86,13 @@ def list_channel_comments(channel, max_results, order, search_text, page_token):
         comment["video_id"] = top.get("videoId")
         threads.append(comment)
     return {"comments": threads, "next_page_token": data.get("nextPageToken")}
+
+
+def get_comments(comment_ids):
+    ids = [text.strip() for text in comment_ids if text.strip()]
+    if not 1 <= len(ids) <= 50:
+        raise ToolError("Give between 1 and 50 comment ids.")
+    data = call_youtube("comments", {"part": "snippet", "id": ",".join(ids), "textFormat": "plainText"}, cost=1)
+    found = [tidy_comment(item) for item in data.get("items", [])]
+    have = {item["id"] for item in found}
+    return {"comments": found, "not_found": [item for item in ids if item not in have]}

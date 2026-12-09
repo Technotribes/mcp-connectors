@@ -1,13 +1,13 @@
 """Calls each YouTube tool once with your real key and prints a short summary.
 
-Uses about 230 quota units. It never prints your API key.
+Uses about 245 quota units. It never prints your API key.
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from youtube_api import channels, charts, client, comments, playlists, search, videos
+from youtube_api import channels, charts, client, comments, links, playlists, search, videos
 
 
 def main():
@@ -69,6 +69,16 @@ def main():
     print("get_channel_branding:", brand["title"], "| banner:", bool(brand["banner_url"]), "| topics:", brand["topics"][:3])
     chat = comments.list_channel_comments("@Google", 2, "time", "", "")
     print("list_channel_comments:", [(c["author"], c["video_id"]) for c in chat["comments"]])
+
+    between = channels.list_channel_videos_between("@Google", "2026-11-01", "2026-12-09", False, 100)
+    print("list_channel_videos_between:", between["count"], "videos | incomplete:", between["may_be_incomplete"])
+    top = channels.get_channel_top_uploads("@Google", 100, 3)
+    print("get_channel_top_uploads:", [(v["title"][:30], v["view_count"]) for v in top["videos"]], "| scanned:", top["videos_scanned"])
+    chap = videos.get_video_chapters("https://www.youtube.com/watch?v=aircAruvnKk")
+    print("get_video_chapters:", chap["has_chapters"], [c["time"] + " " + c["title"][:20] for c in chap["chapters"][:3]])
+    one = comments.list_video_comments("jNQXAC9IVRw", 1, "relevance", "", "")["comments"][0]["id"]
+    print("get_comments:", len(comments.get_comments([one])["comments"]), "found")
+    print("parse_youtube_link:", links.parse_youtube_link("https://youtu.be/jNQXAC9IVRw?list=PLabcdefghijkl")["type"], links.parse_youtube_link("@Google")["type"])
 
     print("quota:", client.get_quota_report()["units_used_since_connector_started"], "units")
 

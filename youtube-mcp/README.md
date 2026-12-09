@@ -134,13 +134,14 @@ Show the latest 3 videos of @Google
 
 ## All tools
 
-All 23 are read-only.
+All 28 are read-only.
 
 ### Search and videos
 
 | Tool | What it shows |
 |---|---|
 | `search_videos` | Search videos, channels or playlists, with filters for date, country, language and length. Costs 100 quota units. |
+| `get_video_chapters` | The chapters and timestamps of a video, read from its description |
 | `get_video_extras` | Privacy, license, embeddable, made for kids, language, topics and recording date |
 | `get_video_live_details` | For streams: scheduled start, actual start and end, and viewers watching now |
 | `get_video_thumbnails` | Links to a video's thumbnail pictures (links only) |
@@ -154,6 +155,8 @@ All 23 are read-only.
 | Tool | What it shows |
 |---|---|
 | `get_channel` | Name, handle, description, country, subscribers, video count and total views |
+| `list_channel_videos_between` | A channel's uploads between two dates (about 1 quota unit per 50 videos) |
+| `get_channel_top_uploads` | The most viewed videos among a channel's latest uploads |
 | `get_channel_branding` | Keywords, avatar and banner links, trailer video, topics and kids setting |
 | `get_channels` | The same details for up to 50 channels at once |
 | `get_channel_uploads` | The latest videos of a channel, newest first, optionally with views and likes |
@@ -167,6 +170,7 @@ All 23 are read-only.
 
 | Tool | What it shows |
 |---|---|
+| `get_comments` | Look up specific comments by id |
 | `list_channel_comments` | Public comments across all videos of a channel, with word search |
 | `list_video_comments` | Public top-level comments of a video, top or newest, with optional word search |
 | `get_comment_replies` | The replies to one comment |
@@ -175,6 +179,7 @@ All 23 are read-only.
 
 | Tool | What it shows |
 |---|---|
+| `parse_youtube_link` | Tells whether a link is a video, channel or playlist and gives its ID (no quota) |
 | `list_regions` | The country codes YouTube supports |
 | `list_languages` | The language codes YouTube supports |
 | `get_quota_estimate` | How many quota units this connector has used since it started |
@@ -232,7 +237,7 @@ Check that the key works:
 uv run --no-project --with httpx==0.29.0 --with python-dotenv==1.2.4 python tests/check_key.py
 ```
 
-Try every tool once with the real API (about 230 quota units):
+Try every tool once with the real API (about 245 quota units):
 
 ```
 uv run --no-project --with mcp==2.3.0 --with httpx==0.29.0 --with python-dotenv==1.2.4 python tests/live_check.py
@@ -261,9 +266,10 @@ youtube-mcp/
     videos.py            video details
     channels.py          channel details and latest uploads
     playlists.py         playlists and their videos
+    links.py             works out what a link points to
     comments.py          comments and replies
     charts.py            categories and most popular
   tests/
     check_key.py         checks your key
-    live_check.py        tries every tool once
+    live_check.py        tries the tools once with the real API
 ```

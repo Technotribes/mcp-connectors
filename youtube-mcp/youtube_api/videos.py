@@ -1,4 +1,6 @@
 """Details of videos: title, counts, length and description."""
+import re
+
 from mcp.server.mcpserver.exceptions import ToolError
 
 from youtube_api.client import call_youtube
@@ -116,4 +118,34 @@ def get_video_thumbnails(video):
             name: {"url": size.get("url"), "width": size.get("width"), "height": size.get("height")}
             for name, size in sizes.items()
         },
+    }
+
+
+CHAPTER_LINE = re.compile(r"^\W*((?:\d{1,2}:)?\d{1,2}:\d{2})\W*\s+(.+?)\s*$")
+
+
+def seconds_of(time_text):
+    numbers = [int(part) for part in time_text.split(":")]
+    total = 0
+    for number in numbers:
+        total = total * 60 + number
+    return total
+
+
+def get_video_chapters(video):
+    item = get_one_video(video, "snippet")
+    chapters = []
+    for line in (item.get("snippet", {}).get("description") or "").splitlines():
+        match = CHAPTER_LINE.match(line.strip())
+        if match:
+            chapters.append({"time": match.group(1), "seconds": seconds_of(match.group(1)), "title": match.group(2)})
+    # YouTube shows chapters only when the list starts at 0:00 and has at least 3 entries
+    valid = len(chapters) >= 3 and chapters[0]["seconds"] == 0
+    return {
+        "id": item.get("id"),
+        "title": item.get("snippet", {}).get("title"),
+        "has_chapters": valid,
+        "chapters": chapters if valid else [],
+        "note": "Read from the timestamps the creator wrote in the video description.",
+        "link": video_link(item.get("id")),
     }

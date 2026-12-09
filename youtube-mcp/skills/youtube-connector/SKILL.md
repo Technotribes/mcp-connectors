@@ -39,6 +39,9 @@ Each key has 10,000 units a day. YouTube charges per request:
 - get_video_live_details shows scheduled time and viewers for streams; find them first with find_live_streams. get_video_extras gives license, privacy and topics. get_video_thumbnails and get_channel_branding return picture links only; give the links, never claim to have downloaded or looked at the pictures.
 - list_channel_comments reads comments across a channel's videos; each comment has the video_id it was written on.
 - list_regions and list_languages give the valid codes for region_code and language settings.
+- For videos of a channel in a date range use list_channel_videos_between. For its most viewed recent videos use get_channel_top_uploads and say it ranks only the videos scanned, not the whole channel. Both are far cheaper than search.
+- get_video_chapters reads the creator's timestamps from the description. If has_chapters is false, say the video has none.
+- get_comments looks up comments by id. parse_youtube_link works out whether a link is a video, channel or playlist and costs nothing.
 - Always give the link of each video or channel you mention.
 
 ## Honest limits
