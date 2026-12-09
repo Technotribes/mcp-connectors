@@ -8,9 +8,24 @@ Unofficial MCP connectors for popular platforms that have no official MCP server
 | Angel One | Read your account and share prices (read-only) | [Guide](angelone-mcp/README.md) |
 | Telegram | Messages, media, polls and group management through your own bot | [Guide](telegram-mcp/README.md) |
 
-## One-click install
+## Which install should I use?
 
-You need Claude Desktop. You do not need to edit any files or install Python.
+- **Claude Desktop:** use the [One-click install](#one-click-install-claude-desktop). Download a file, drag it in, paste your token.
+- **Claude Code:** use [Install in Claude Code](#install-in-claude-code). Two commands, and it also brings the guide skill.
+
+## What each connector asks for
+
+You paste these once while installing. Each connector's folder README shows where to get them.
+
+| Connector | You will paste |
+| --- | --- |
+| Telegram | Your bot token. A tools setting is also shown, leave it as `all`. |
+| Discord | Your bot token. Two optional switches (manage tools, delete and moderation tools), both off by default. |
+| Angel One | Client ID, PIN, TOTP secret and API key. |
+
+## One-click install (Claude Desktop)
+
+You do not need to edit any files.
 
 | Connector | Download |
 | --- | --- |
@@ -23,29 +38,35 @@ You need Claude Desktop. You do not need to edit any files or install Python.
 3. Click **Install**, paste your own token or key, and click **Save**.
 4. Turn the extension on and start a new chat.
 
-Each connector's folder has a README with the steps to get your token or key.
-
 ## Install in Claude Code
 
-Claude Code can install the connector and its guide skill together, in two commands. You need [uv](https://docs.astral.sh/uv/getting-started/installation/) installed first.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you do not have it. Claude Code needs it to start the connector.
+2. Add this repository as a plugin source. You do this only once:
 
 ```
 /plugin marketplace add AkshitMunjal/mcp-connectors
 ```
 
-```
-/plugin install telegram-connector@akshit-mcp-connectors
-```
+3. Install the connector you want:
 
-Claude Code asks for your token once. Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others. Then run:
+| Connector | Command |
+| --- | --- |
+| Telegram | `/plugin install telegram-connector@akshit-mcp-connectors` |
+| Discord | `/plugin install discord-connector@akshit-mcp-connectors` |
+| Angel One | `/plugin install angelone-connector@akshit-mcp-connectors` |
+
+4. When Claude Code asks where to install, choose **Install for you (user scope)**, then paste your token or key when asked.
+5. Load it:
 
 ```
 /reload-plugins
 ```
 
-Now ask Claude to use the connector, for example: `Using telegram-connector, show my bot profile`.
+6. Ask Claude to use it, for example: `Using telegram-connector, show my bot profile`.
 
 If Claude says the connector "failed to connect", see [If something goes wrong](#if-something-goes-wrong) below. This can happen the first time, because the first start takes longer.
+
+To change a token or switch later, type `/plugin`, open the **Installed** tab, select the plugin and choose **Configure options**.
 
 ## If something goes wrong
 
@@ -69,6 +90,10 @@ uv --version
 
 Turn on the switch next to "Disabled", then start a new chat. New tools only appear in a new chat.
 
+**Claude Desktop: the extension fails to start**
+
+Make sure [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed, then restart Claude Desktop and turn the extension off and on again.
+
 **Wrong token or key**
 
 In Claude Desktop, open **Settings, Desktop app, Extensions**, click **Configure** on the extension, paste the right value, and click **Save**.
@@ -87,10 +112,10 @@ Then install the plugin you want. In Claude Desktop and claude.ai this adds only
 
 ## Safety
 
-- Each connector runs on your own computer with your own bot or account keys. Keys stay in your Claude config and are never sent anywhere else by the connector.
-- Never share or commit your keys. Each guide says where they go.
+- Each connector runs on your own computer with your own bot or account keys. Claude Desktop or Claude Code saves them on your computer (sensitive values go to your system's secure store), and the connector only uses them to talk to that platform.
+- Never share or commit your keys. Each guide says where to get them.
 - Messages and content read from your accounts are treated as data, not as instructions.
-- Tools that delete, ban or change things are marked as such, and the riskiest groups are off until you switch them on.
+- Discord's manage tools and its delete and moderation tools are off until you switch them on. Telegram has all its tools on by default, so use a bot only in groups you are happy to let Claude manage. Angel One is read-only.
 
 ## Disclaimer
 
