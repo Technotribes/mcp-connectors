@@ -34,7 +34,7 @@ You do not need to edit any files.
 | Telegram (96 tools) | [telegram-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/telegram-connector.mcpb) |
 | Discord (32 tools) | [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb) |
 | Angel One, read-only (23 tools) | [angelone-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/angelone-connector.mcpb) |
-| YouTube, read-only (11 tools) | [youtube-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/youtube-connector.mcpb) |
+| YouTube, read-only (18 tools) | [youtube-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/youtube-connector.mcpb) |
 
 1. Download the file for the connector you want.
 2. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.

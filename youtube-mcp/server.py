@@ -4,7 +4,8 @@ from mcp.server.mcpserver import MCPServer
 
 import server_instructions
 from tool_labels import READ_ONLY
-from youtube_api import channels, charts, client, comments, playlists, search, videos
+from youtube_api import channels as channel_api
+from youtube_api import charts, client, comments, playlists, search, videos
 
 mcp = MCPServer("youtube-connector", instructions=server_instructions.TEXT)
 
@@ -27,13 +28,13 @@ def get_videos(video_ids: list[str]) -> dict:
 @mcp.tool(annotations=READ_ONLY)
 def get_channel(channel: str) -> dict:
     """Get details of a channel: name, handle, description, country, subscribers, video count and total views. channel can be a channel ID (starts with UC), an @handle or a channel link. Costs 1 quota unit."""
-    return channels.get_channel(channel)
+    return channel_api.get_channel(channel)
 
 
 @mcp.tool(annotations=READ_ONLY)
 def get_channel_uploads(channel: str, max_results: int = 20, with_stats: bool = False, page_token: str = "") -> dict:
     """List the latest videos uploaded by a channel, newest first. Much cheaper than search (about 1 to 3 quota units). channel can be a channel ID, an @handle or a channel link. with_stats adds views, likes, comments and length for each video. max_results: 1 to 50. Use next_page_token as page_token for older videos."""
-    return channels.get_channel_uploads(channel, max_results, with_stats, page_token)
+    return channel_api.get_channel_uploads(channel, max_results, with_stats, page_token)
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -71,6 +72,49 @@ def list_video_categories(region_code: str = "US") -> dict:
 def list_most_popular(region_code: str = "US", category_id: str = "", max_results: int = 20, page_token: str = "") -> dict:
     """List the videos that are most popular on YouTube right now in a country. region_code is a country code such as IN. category_id (optional) comes from list_video_categories. Costs 1 quota unit. max_results: 1 to 50."""
     return charts.list_most_popular(region_code, category_id, max_results, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_channels(channels: list[str]) -> dict:
+    """Get details of up to 50 channels at once: name, handle, description, country, subscribers, video count and total views. Each item can be a channel ID, an @handle or a channel link. Costs about 1 quota unit per 50 channel IDs and 1 per @handle."""
+    return channel_api.get_channels(channels)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_playlist(playlist: str) -> dict:
+    """Get details of one playlist: title, description, owner channel, number of videos and creation date. playlist can be a playlist ID or a link. Costs 1 quota unit. Use get_playlist_items to see the videos."""
+    return playlists.get_playlist(playlist)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_channel_sections(channel: str) -> dict:
+    """List the shelves on a channel's home page, such as popular uploads, playlists or featured channels, with the playlist and channel ids in each. channel can be a channel ID, an @handle or a link. Costs about 1 to 2 quota units."""
+    return channel_api.list_channel_sections(channel)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_subscriptions(channel: str, max_results: int = 25, order: str = "alphabetical", page_token: str = "") -> dict:
+    """List the channels that a channel subscribes to. This works only when the owner made the subscriptions public; otherwise it says they are private. order: alphabetical or relevance. max_results: 1 to 50. Costs about 1 to 2 quota units."""
+    return channel_api.list_subscriptions(channel, max_results, order, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def find_live_streams(query: str = "", event_type: str = "live", max_results: int = 10,
+                      region_code: str = "", language: str = "", page_token: str = "") -> dict:
+    """Find live streams that are on air now (event_type live) or scheduled (event_type upcoming). query is optional search text. region_code is a country code such as IN. Costs 100 quota units per call, so use it sparingly."""
+    return search.find_live_streams(query, event_type, max_results, region_code, language, page_token)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_regions() -> dict:
+    """List the country codes that YouTube supports, such as IN or US, for the region_code settings of other tools. Costs 1 quota unit."""
+    return charts.list_regions()
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_languages() -> dict:
+    """List the language codes that YouTube supports, such as en or hi, for the language setting of search_videos. Costs 1 quota unit."""
+    return charts.list_languages()
 
 
 @mcp.tool(annotations=READ_ONLY)

@@ -19,8 +19,7 @@ def find_channel(channel, parts):
     return items[0]
 
 
-def get_channel(channel):
-    item = find_channel(channel, "snippet,statistics,contentDetails")
+def tidy_channel(item):
     snippet = item.get("snippet", {})
     stats = item.get("statistics", {})
     related = item.get("contentDetails", {}).get("relatedPlaylists", {})
@@ -37,6 +36,84 @@ def get_channel(channel):
         "view_count": to_number(stats.get("viewCount")),
         "uploads_playlist_id": related.get("uploads"),
         "link": channel_link(item.get("id")),
+    }
+
+
+def get_channel(channel):
+    return tidy_channel(find_channel(channel, "snippet,statistics,contentDetails"))
+
+
+def get_channels(channel_list):
+    """Details of up to 50 channels in one request. Each one is a channel ID or a link with a channel ID."""
+    if not 1 <= len(channel_list) <= 50:
+        raise ToolError("Give between 1 and 50 channels.")
+    ids = []
+    handles = []
+    for text in channel_list:
+        kind, value = read_channel(text)
+        (ids if kind == "id" else handles).append(value)
+    found = []
+    if ids:
+        data = call_youtube("channels", {"part": "snippet,statistics,contentDetails", "id": ",".join(ids)}, cost=1)
+        found += [tidy_channel(item) for item in data.get("items", [])]
+    # YouTube looks up only one handle per request
+    for handle in handles:
+        data = call_youtube("channels", {"part": "snippet,statistics,contentDetails", "forHandle": handle}, cost=1)
+        found += [tidy_channel(item) for item in data.get("items", [])]
+    return {"channels": found, "requested": len(channel_list), "found": len(found)}
+
+
+def channel_id_of(channel):
+    kind, value = read_channel(channel)
+    if kind == "id":
+        return value
+    return find_channel(channel, "id")["id"]
+
+
+def list_channel_sections(channel):
+    data = call_youtube("channelSections", {"part": "snippet,contentDetails", "channelId": channel_id_of(channel)}, cost=1)
+    sections = []
+    for item in data.get("items", []):
+        snippet = item.get("snippet", {})
+        details = item.get("contentDetails", {})
+        sections.append({
+            "type": snippet.get("type"),
+            "title": snippet.get("title"),
+            "position": snippet.get("position"),
+            "playlist_ids": details.get("playlists") or [],
+            "channel_ids": details.get("channels") or [],
+        })
+    return {"sections": sections}
+
+
+def list_subscriptions(channel, max_results, order, page_token):
+    if order not in ("alphabetical", "relevance"):
+        raise ToolError("order must be alphabetical or relevance.")
+    if not 1 <= max_results <= 50:
+        raise ToolError("max_results must be between 1 and 50.")
+    params = {
+        "part": "snippet",
+        "channelId": channel_id_of(channel),
+        "maxResults": max_results,
+        "order": order,
+        "pageToken": page_token.strip(),
+    }
+    data = call_youtube("subscriptions", params, cost=1)
+    subscriptions = []
+    for item in data.get("items", []):
+        snippet = item.get("snippet", {})
+        target = snippet.get("resourceId", {}).get("channelId")
+        subscriptions.append({
+            "channel_id": target,
+            "title": snippet.get("title"),
+            "description": trim_text(snippet.get("description"), 200),
+            "subscribed_at": snippet.get("publishedAt"),
+            "link": channel_link(target),
+        })
+    return {
+        "subscriptions": subscriptions,
+        "total": data.get("pageInfo", {}).get("totalResults"),
+        "next_page_token": data.get("nextPageToken"),
     }
 
 

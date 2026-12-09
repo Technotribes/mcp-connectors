@@ -19,12 +19,12 @@ Each key has 10,000 units a day. YouTube charges per request:
 
 | Tool | Cost |
 | --- | --- |
-| search_videos | 100 units |
+| search_videos, find_live_streams | 100 units each |
 | every other tool | about 1 unit |
 
 - Use get_channel_uploads for "latest videos of a channel", not search_videos.
 - Use get_videos when you already have video links or IDs. It takes up to 50 at once.
-- Run search_videos only when the user needs to find something new. Avoid many searches in a row.
+- Run search_videos or find_live_streams only when the user needs to find something new. Avoid many searches in a row.
 - get_quota_estimate shows what was used since the connector started.
 
 ## Using the tools
@@ -34,6 +34,9 @@ Each key has 10,000 units a day. YouTube charges per request:
 - Paging: when next_page_token is returned, pass it as page_token to get the next page. Stop when the user has enough.
 - Comments: list_video_comments gives top-level comments. reply_count shows how many replies; use get_comment_replies with the comment id. Owners can turn comments off.
 - Most popular: list_video_categories gives category ids for a country, then list_most_popular can filter by one.
+- Many channels at once: get_channels takes up to 50. Playlist details are in get_playlist; its videos are in get_playlist_items.
+- list_channel_sections shows how a channel's home page is arranged. list_subscriptions works only if the owner made subscriptions public; if it says private, accept that.
+- list_regions and list_languages give the valid codes for region_code and language settings.
 - Always give the link of each video or channel you mention.
 
 ## Honest limits

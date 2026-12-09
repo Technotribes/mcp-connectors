@@ -1,7 +1,7 @@
 {
   "name": "youtube-connector",
   "displayName": "YouTube Connector",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only access to public YouTube data: search, videos, channels, uploads, playlists, comments and most-popular lists. Uses your own free Google API key. Includes the connector tools and a guide skill. Needs uv installed.",
   "author": {
     "name": "Akshit Munjal",

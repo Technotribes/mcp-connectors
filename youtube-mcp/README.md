@@ -110,7 +110,7 @@ Add this inside `"mcpServers"` and put in your own key:
   "command": "uvx",
   "args": [
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors@youtube-v0.1.0#subdirectory=youtube-mcp",
+    "git+https://github.com/AkshitMunjal/mcp-connectors@youtube-v0.2.0#subdirectory=youtube-mcp",
     "youtube-mcp",
     "--stdio"
   ],
@@ -134,7 +134,7 @@ Show the latest 3 videos of @Google
 
 ## All tools
 
-All 11 are read-only.
+All 18 are read-only.
 
 ### Search and videos
 
@@ -144,15 +144,20 @@ All 11 are read-only.
 | `get_videos` | Title, channel, date, length, views, likes, comment count, description and tags of up to 50 videos |
 | `list_most_popular` | The videos that are most popular right now in a country, optionally in one category |
 | `list_video_categories` | The video categories of a country, with their ids |
+| `find_live_streams` | Live streams on air now, or scheduled ones. Costs 100 quota units. |
 
 ### Channels and playlists
 
 | Tool | What it shows |
 |---|---|
 | `get_channel` | Name, handle, description, country, subscribers, video count and total views |
+| `get_channels` | The same details for up to 50 channels at once |
 | `get_channel_uploads` | The latest videos of a channel, newest first, optionally with views and likes |
 | `list_channel_playlists` | The public playlists of a channel |
+| `get_playlist` | Title, description, owner and video count of one playlist |
 | `get_playlist_items` | The videos inside a playlist |
+| `list_channel_sections` | The shelves on a channel's home page |
+| `list_subscriptions` | The channels that a channel subscribes to, when the owner made them public |
 
 ### Comments
 
@@ -161,10 +166,12 @@ All 11 are read-only.
 | `list_video_comments` | Public top-level comments of a video, top or newest, with optional word search |
 | `get_comment_replies` | The replies to one comment |
 
-### Usage
+### Codes and usage
 
 | Tool | What it shows |
 |---|---|
+| `list_regions` | The country codes YouTube supports |
+| `list_languages` | The language codes YouTube supports |
 | `get_quota_estimate` | How many quota units this connector has used since it started |
 
 ## Quota
@@ -198,6 +205,7 @@ Google gives each key 10,000 units a day, free. A search costs 100 units. Every 
 - No transcripts or captions. YouTube only allows those with the channel owner's login.
 - No downloads of video, audio or thumbnails. The connector gives links instead.
 - Only public data. Private videos, watch history, your subscriptions and YouTube Analytics are not available.
+- Subscription lists are visible only when the channel owner made them public.
 - Some channels hide their subscriber count and some videos hide likes. These show as hidden, not zero.
 - Comments can be turned off by the video owner.
 - No live streaming data. Each question fetches the data once.
@@ -219,7 +227,7 @@ Check that the key works:
 uv run --no-project --with httpx==0.29.0 --with python-dotenv==1.2.4 python tests/check_key.py
 ```
 
-Try every tool once with the real API (about 112 quota units):
+Try every tool once with the real API (about 220 quota units):
 
 ```
 uv run --no-project --with mcp==2.3.0 --with httpx==0.29.0 --with python-dotenv==1.2.4 python tests/live_check.py

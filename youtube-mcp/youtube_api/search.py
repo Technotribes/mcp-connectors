@@ -74,3 +74,26 @@ def search(query, kind, max_results, order, published_after, published_before,
         "next_page_token": data.get("nextPageToken"),
         "quota_cost": SEARCH_COST,
     }
+
+
+def find_live_streams(query, event_type, max_results, region_code, language, page_token):
+    if event_type not in ("live", "upcoming"):
+        raise ToolError("event_type must be live or upcoming.")
+    if not 1 <= max_results <= 50:
+        raise ToolError("max_results must be between 1 and 50.")
+    params = {
+        "part": "snippet",
+        "type": "video",
+        "eventType": event_type,
+        "q": query.strip(),
+        "maxResults": max_results,
+        "regionCode": region_code.strip().upper(),
+        "relevanceLanguage": language.strip().lower(),
+        "pageToken": page_token.strip(),
+    }
+    data = call_youtube("search", params, cost=SEARCH_COST)
+    return {
+        "results": [tidy_result(item) for item in data.get("items", [])],
+        "next_page_token": data.get("nextPageToken"),
+        "quota_cost": SEARCH_COST,
+    }

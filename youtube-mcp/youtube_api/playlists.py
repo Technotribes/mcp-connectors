@@ -80,3 +80,23 @@ def get_playlist_items(playlist, max_results, page_token):
         "total_in_playlist": data.get("pageInfo", {}).get("totalResults"),
         "next_page_token": data.get("nextPageToken"),
     }
+
+
+def get_playlist(playlist):
+    params = {"part": "snippet,contentDetails", "id": read_playlist_id(playlist)}
+    data = call_youtube("playlists", params, cost=1)
+    items = data.get("items") or []
+    if not items:
+        raise ToolError("Playlist not found. It may be private or deleted.")
+    item = items[0]
+    snippet = item.get("snippet", {})
+    return {
+        "id": item.get("id"),
+        "title": snippet.get("title"),
+        "description": trim_text(snippet.get("description"), 1000),
+        "channel": snippet.get("channelTitle"),
+        "channel_id": snippet.get("channelId"),
+        "video_count": to_number(item.get("contentDetails", {}).get("itemCount")),
+        "published_at": snippet.get("publishedAt"),
+        "link": f"https://www.youtube.com/playlist?list={item.get('id')}",
+    }

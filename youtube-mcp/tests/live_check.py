@@ -1,6 +1,6 @@
 """Calls each YouTube tool once with your real key and prints a short summary.
 
-Uses about 110 quota units. It never prints your API key.
+Uses about 220 quota units. It never prints your API key.
 """
 import sys
 from pathlib import Path
@@ -41,6 +41,21 @@ def main():
     print("list_video_categories:", len(kinds["categories"]), "categories, first:", kinds["categories"][0]["name"])
     popular = charts.list_most_popular("IN", "", 3, "")
     print("list_most_popular:", [video["title"] for video in popular["videos"]])
+
+    several = channels.get_channels(["@Google", "@YouTube"])
+    print("get_channels:", [item["title"] for item in several["channels"]])
+    if lists["playlists"]:
+        print("get_playlist:", playlists.get_playlist(lists["playlists"][0]["id"])["title"])
+    sections = channels.list_channel_sections("@Google")
+    print("list_channel_sections:", [item["type"] for item in sections["sections"]][:4])
+    try:
+        subs = channels.list_subscriptions("@Google", 3, "alphabetical", "")
+        print("list_subscriptions:", [item["title"] for item in subs["subscriptions"]])
+    except Exception as error:
+        print("list_subscriptions:", error)
+    live = search.find_live_streams("", "live", 2, "IN", "", "")
+    print("find_live_streams:", [item["title"] for item in live["results"]])
+    print("list_regions:", len(charts.list_regions()["regions"]), "| list_languages:", len(charts.list_languages()["languages"]))
 
     print("quota:", client.get_quota_report()["units_used_since_connector_started"], "units")
 

@@ -35,3 +35,15 @@ def list_most_popular(region_code, category_id, max_results, page_token):
         "videos": [tidy_video(item, short=True) for item in data.get("items", [])],
         "next_page_token": data.get("nextPageToken"),
     }
+
+
+def list_regions():
+    data = call_youtube("i18nRegions", {"part": "snippet", "hl": "en"}, cost=1)
+    regions = [{"code": item.get("id"), "name": item.get("snippet", {}).get("name")} for item in data.get("items", [])]
+    return {"regions": regions}
+
+
+def list_languages():
+    data = call_youtube("i18nLanguages", {"part": "snippet", "hl": "en"}, cost=1)
+    languages = [{"code": item.get("id"), "name": item.get("snippet", {}).get("name")} for item in data.get("items", [])]
+    return {"languages": languages}

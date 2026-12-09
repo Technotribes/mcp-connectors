@@ -46,6 +46,7 @@ ERROR_HELP = {
     "videoNotFound": "Video not found. It may be private or deleted.",
     "playlistNotFound": "Playlist not found. It may be private or deleted.",
     "channelNotFound": "Channel not found.",
+    "subscriptionForbidden": "This channel keeps its subscriptions private.",
     "forbidden": "YouTube refused this request. The item may be private.",
 }
 
