@@ -1,0 +1,63 @@
+{
+  "manifest_version": "0.4",
+  "name": "telegram-connector",
+  "display_name": "Telegram Connector",
+  "version": "0.4.1",
+  "description": "Work with Telegram through your own bot: messages, photos, videos, polls, group management, bot profile and sticker sets.",
+  "long_description": "Ask Claude in plain words to read and send messages, share photos, videos and files, run polls, manage a group (members, topics, invite links) and make sticker sets. It runs on your computer with your own bot token. Create a bot with @BotFather in Telegram, copy its token, and paste it when you install.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AkshitMunjal/mcp-connectors"
+  },
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "${user_config.bot_token}",
+        "TELEGRAM_EXTRA_TOOLS": "${user_config.extra_tools}"
+      }
+    }
+  },
+  "user_config": {
+    "bot_token": {
+      "type": "string",
+      "title": "Bot token",
+      "description": "The token from @BotFather in Telegram. Keep it private.",
+      "sensitive": true,
+      "required": true
+    },
+    "extra_tools": {
+      "type": "string",
+      "title": "Extra tool groups",
+      "description": "Type all to switch on every tool, or a list such as manage,topics,moderation,profile,stickers. Type none to keep only the basic tools.",
+      "default": "all",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools_generated": false
+}
