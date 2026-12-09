@@ -24,6 +24,8 @@ DUMMY_ENV = {
     "ENABLE_MANAGE_TOOLS": "true",
     "ENABLE_DANGER_TOOLS": "true",
     "YOUTUBE_API_KEY": "dummy",
+    "TWITCH_CLIENT_ID": "dummy",
+    "TWITCH_CLIENT_SECRET": "dummy",
     "ANGEL_CLIENT_ID": "dummy",
     "ANGEL_PIN": "0000",
     "ANGEL_TOTP_SECRET": "ABCDEFGHIJKLMNOP",

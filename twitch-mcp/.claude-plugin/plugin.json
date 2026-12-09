@@ -1,0 +1,29 @@
+{
+  "name": "twitch-connector",
+  "displayName": "Twitch Connector",
+  "version": "0.1.0",
+  "description": "Read-only access to public Twitch data: live streams, top games, channels, clips, videos, schedules, teams and emotes. Uses your own free Twitch developer app. For personal, non-commercial use. Includes the connector tools and a guide skill. Needs uv installed.",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors",
+  "userConfig": {
+    "client_id": {
+      "type": "string",
+      "title": "Twitch Client ID",
+      "description": "The Client ID of your own app in the Twitch developer console.",
+      "sensitive": false,
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Twitch Client Secret",
+      "description": "The Client Secret of the same app. Click New Secret in the console to get it.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

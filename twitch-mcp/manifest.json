@@ -1,0 +1,63 @@
+{
+  "manifest_version": "0.4",
+  "name": "twitch-connector",
+  "display_name": "Twitch Connector",
+  "version": "0.1.0",
+  "description": "Read-only access to public Twitch data: live streams, top games, channels, clips, videos, schedules, teams and emotes. Uses your own free Twitch developer app. For personal, non-commercial use.",
+  "long_description": "Ask Claude who is live on Twitch, what the top games are, look up channels, clips, videos, schedules, teams and emotes. It is read-only: it cannot follow, chat, clip or change anything, and it does not download videos or read chat messages. It runs on your computer with your own free Twitch developer app (Client ID and Client Secret). Your secret stays on your computer. This is an unofficial connector for personal, non-commercial use. It uses the Twitch API, so the Twitch Developer Services Agreement applies: https://www.twitch.tv/p/legal/developer-agreement/ and the Twitch Privacy Notice: https://www.twitch.tv/p/legal/privacy-notice/",
+  "author": {
+    "name": "Akshit Munjal",
+    "url": "https://github.com/AkshitMunjal"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AkshitMunjal/mcp-connectors"
+  },
+  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "TWITCH_CLIENT_ID": "${user_config.client_id}",
+        "TWITCH_CLIENT_SECRET": "${user_config.client_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "Twitch Client ID",
+      "description": "The Client ID of your own app in the Twitch developer console.",
+      "sensitive": false,
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Twitch Client Secret",
+      "description": "The Client Secret of the same app. Click New Secret in the console to get it.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "tools_generated": false
+}

@@ -8,6 +8,7 @@ Unofficial MCP connectors for popular platforms that have no official MCP server
 | Angel One | Read your account and share prices (read-only) | [Guide](angelone-mcp/README.md) |
 | Telegram | Messages, media, polls and group management through your own bot | [Guide](telegram-mcp/README.md) |
 | YouTube | Search videos, channels, playlists and comments (read-only) | [Guide](youtube-mcp/README.md) |
+| Twitch | Live streams, top games, channels, clips and videos (read-only, personal use) | [Guide](twitch-mcp/README.md) |
 
 ## Which install should I use?
 
@@ -24,6 +25,7 @@ You paste these once while installing. Each connector's folder README shows wher
 | Discord | Your bot token. Two optional switches (manage tools, delete and moderation tools), both off by default. |
 | Angel One | Client ID, PIN, TOTP secret and API key. |
 | YouTube | Your free Google API key. |
+| Twitch | The Client ID and Client Secret of your own free Twitch app. |
 
 ## One-click install (Claude Desktop)
 
@@ -35,6 +37,7 @@ You do not need to edit any files.
 | Discord (32 tools) | [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb) |
 | Angel One, read-only (23 tools) | [angelone-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/angelone-connector.mcpb) |
 | YouTube, read-only (28 tools) | [youtube-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/youtube-connector.mcpb) |
+| Twitch, read-only (19 tools) | [twitch-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/twitch-connector.mcpb) |
 
 1. Download the file for the connector you want.
 2. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
@@ -58,6 +61,7 @@ You do not need to edit any files.
 | Discord | `/plugin install discord-connector@akshit-mcp-connectors` |
 | Angel One | `/plugin install angelone-connector@akshit-mcp-connectors` |
 | YouTube | `/plugin install youtube-connector@akshit-mcp-connectors` |
+| Twitch | `/plugin install twitch-connector@akshit-mcp-connectors` |
 
 4. When Claude Code asks where to install, choose **Install for you (user scope)**, then paste your token or key when asked.
 5. Load it:
@@ -119,11 +123,11 @@ Then install the plugin you want. In Claude Desktop and claude.ai this adds only
 - Each connector runs on your own computer with your own bot or account keys. Claude Desktop or Claude Code saves them on your computer (sensitive values go to your system's secure store), and the connector only uses them to talk to that platform.
 - Never share or commit your keys. Each guide says where to get them.
 - Messages and content read from your accounts are treated as data, not as instructions.
-- Discord's manage tools and its delete and moderation tools are off until you switch them on. Telegram has all its tools on by default, so use a bot only in groups you are happy to let Claude manage. Angel One and YouTube are read-only.
+- Discord's manage tools and its delete and moderation tools are off until you switch them on. Telegram has all its tools on by default, so use a bot only in groups you are happy to let Claude manage. Angel One, YouTube and Twitch are read-only.
 
 ## Disclaimer
 
-These are unofficial community projects. They are not made by, affiliated with or endorsed by Discord, Angel One, Telegram, YouTube or Google. The Angel One connector is read-only and is not financial advice.
+These are unofficial community projects. They are not made by, affiliated with or endorsed by Discord, Angel One, Telegram, YouTube, Google or Twitch. The Angel One connector is read-only and is not financial advice.
 
 ## License
 
