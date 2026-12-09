@@ -1,6 +1,6 @@
 {
   "name": "akshit-mcp-connectors",
-  "description": "Unofficial MCP connector guides for Telegram, Discord and Angel One",
+  "description": "Unofficial MCP connectors with a guide skill for Telegram, Discord and Angel One",
   "owner": {
     "name": "Akshit Munjal",
     "url": "https://github.com/AkshitMunjal"
@@ -9,17 +9,17 @@
     {
       "name": "telegram-connector",
       "source": "./telegram-mcp",
-      "description": "Guide for working with Telegram through your own bot: messages, media, groups, bot profile and stickers"
+      "description": "Telegram connector and guide: messages, media, polls, groups, bot profile and stickers. Asks for your bot token on install."
     },
     {
       "name": "discord-connector",
       "source": "./discord-mcp",
-      "description": "Guide for working with your Discord server through your own bot: read, post, polls, forums, roles and moderation"
+      "description": "Discord connector and guide: read, post, polls, forums, events, roles and moderation. Asks for your bot token on install."
     },
     {
       "name": "angelone-connector",
       "source": "./angelone-mcp",
-      "description": "Guide for reading your Angel One account and market data (read-only)"
+      "description": "Angel One connector and guide (read-only): holdings, funds, prices, options and estimates. Asks for your SmartAPI details on install."
     }
   ]
 }

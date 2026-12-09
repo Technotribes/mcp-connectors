@@ -1,13 +1,43 @@
 {
   "name": "angelone-connector",
   "displayName": "Angel One Connector",
-  "version": "0.1.1",
-  "description": "Guide for reading your Angel One account and market data (read-only): holdings, funds, prices, options and estimates. Use together with the angelone-connector MCP server.",
+  "version": "0.1.2",
+  "description": "Read-only access to your Angel One account and Indian market data: holdings, positions, funds, orders, prices, option chain and estimates. Includes the connector tools and a guide skill. Needs uv installed.",
   "author": {
     "name": "Akshit Munjal",
     "url": "https://github.com/AkshitMunjal"
   },
   "license": "MIT",
   "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
-  "repository": "https://github.com/AkshitMunjal/mcp-connectors"
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors",
+  "userConfig": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID",
+      "description": "Your Angel One client code.",
+      "sensitive": true,
+      "required": true
+    },
+    "pin": {
+      "type": "string",
+      "title": "PIN",
+      "description": "Your Angel One login PIN.",
+      "sensitive": true,
+      "required": true
+    },
+    "totp_secret": {
+      "type": "string",
+      "title": "TOTP secret",
+      "description": "The long secret text shown when you enable TOTP in Angel One, not the 6-digit code.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "SmartAPI key",
+      "description": "The API key from your Angel One SmartAPI app.",
+      "sensitive": true,
+      "required": true
+    }
+  }
 }

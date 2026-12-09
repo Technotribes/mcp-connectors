@@ -1,13 +1,29 @@
 {
   "name": "telegram-connector",
   "displayName": "Telegram Connector",
-  "version": "0.4.1",
-  "description": "Guide for working with Telegram through your own bot: messages, media, polls, group management, bot profile and sticker sets. Use together with the telegram-connector MCP server.",
+  "version": "0.4.2",
+  "description": "Work with Telegram through your own bot: messages, media, polls, group management, bot profile and sticker sets. Includes the connector tools and a guide skill. Needs uv installed.",
   "author": {
     "name": "Akshit Munjal",
     "url": "https://github.com/AkshitMunjal"
   },
   "license": "MIT",
   "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
-  "repository": "https://github.com/AkshitMunjal/mcp-connectors"
+  "repository": "https://github.com/AkshitMunjal/mcp-connectors",
+  "userConfig": {
+    "bot_token": {
+      "type": "string",
+      "title": "Bot token",
+      "description": "The token from @BotFather in Telegram. Keep it private.",
+      "sensitive": true,
+      "required": true
+    },
+    "extra_tools": {
+      "type": "string",
+      "title": "Extra tool groups",
+      "description": "Type all to switch on every tool, or a list such as manage,topics,moderation,profile,stickers. Type none to keep only the basic tools.",
+      "default": "all",
+      "required": false
+    }
+  }
 }

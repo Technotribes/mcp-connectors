@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "telegram-connector": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "${user_config.bot_token}",
+        "TELEGRAM_EXTRA_TOOLS": "${user_config.extra_tools}"
+      }
+    }
+  }
+}

@@ -25,19 +25,9 @@ You need Claude Desktop. You do not need to edit any files or install Python.
 
 Each connector's folder has a README with the steps to get your token or key.
 
-## Optional: install the skills
+## Install in Claude Code
 
-The connectors work without skills. A skill is an optional extra that teaches Claude how to use a connector's tools well and safely. Skills are free. Install the connector first (see One-click install above).
-
-**Claude Desktop or claude.ai:** open **Settings > Plugins > Add > Add marketplace** and enter:
-
-```
-AkshitMunjal/mcp-connectors
-```
-
-Then install the plugin you want (Telegram, Discord or Angel One).
-
-**Claude Code:**
+Claude Code can install the connector and its guide skill together, in two commands. You need [uv](https://docs.astral.sh/uv/getting-started/installation/) installed first.
 
 ```
 /plugin marketplace add AkshitMunjal/mcp-connectors
@@ -47,7 +37,19 @@ Then install the plugin you want (Telegram, Discord or Angel One).
 /plugin install telegram-connector@akshit-mcp-connectors
 ```
 
-Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others.
+Claude Code asks for your token once. Use `discord-connector` or `angelone-connector` in place of `telegram-connector` for the others. Then run `/reload-plugins` and start asking.
+
+## Optional: skills in Claude Desktop and claude.ai
+
+The `.mcpb` files above already contain the connector. A skill is an optional extra that teaches Claude how to use a connector's tools well and safely. Skills are free, and the connectors work without them.
+
+Open **Settings > Plugins > Add > Add marketplace** and enter:
+
+```
+AkshitMunjal/mcp-connectors
+```
+
+Then install the plugin you want. In Claude Desktop and claude.ai this adds only the guide skill, not the connector, so install the `.mcpb` file as well.
 
 ## Safety
 

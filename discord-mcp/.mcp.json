@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "discord-connector": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "DISCORD_BOT_TOKEN": "${user_config.bot_token}",
+        "ENABLE_MANAGE_TOOLS": "${user_config.enable_manage_tools}",
+        "ENABLE_DANGER_TOOLS": "${user_config.enable_danger_tools}"
+      }
+    }
+  }
+}

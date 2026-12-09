@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "angelone-connector": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "server.py",
+        "--stdio"
+      ],
+      "env": {
+        "ANGEL_CLIENT_ID": "${user_config.client_id}",
+        "ANGEL_PIN": "${user_config.pin}",
+        "ANGEL_TOTP_SECRET": "${user_config.totp_secret}",
+        "ANGEL_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}
