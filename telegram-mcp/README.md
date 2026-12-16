@@ -14,7 +14,7 @@ Use a Telegram bot from Claude: read messages, send text, and send or receive ph
 You need Claude Desktop. You do not need to edit any files.
 
 1. In Telegram, open **@BotFather**, send `/newbot`, and copy the token it gives you.
-2. Download [telegram-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/telegram-connector.mcpb).
+2. Download [telegram-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/telegram-connector.mcpb).
 3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
 4. Click **Install**, paste your bot token, and click **Save**. Leave **Extra tool groups** as `all`, or type `none` to keep only the basic tools.
 5. Turn the extension on, start a new chat, and ask: `Show my bot profile`.
@@ -37,7 +37,7 @@ If you prefer to edit the config file yourself, use the manual setup below.
   "args": [
     "--refresh-package", "telegram-mcp",
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors@telegram-v0.4.1#subdirectory=telegram-mcp",
+    "git+https://github.com/Technotribes/mcp-connectors@telegram-v0.4.1#subdirectory=telegram-mcp",
     "telegram-mcp",
     "--stdio"
   ],
@@ -71,7 +71,6 @@ If you prefer to edit the config file yourself, use the manual setup below.
 | get_chat | Chat details |
 | get_chat_admins | Administrators |
 | find_known_member | Find a person's id by name (people the connector has seen) |
-
 | get_member | One member's status |
 | get_member_count | Number of members |
 | get_user_photos | A user's profile photos |

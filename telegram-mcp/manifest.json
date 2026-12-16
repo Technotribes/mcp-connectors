@@ -11,9 +11,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/AkshitMunjal/mcp-connectors"
+    "url": "https://github.com/Technotribes/mcp-connectors"
   },
-  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
+  "homepage": "https://github.com/Technotribes/mcp-connectors",
   "license": "MIT",
   "server": {
     "type": "uv",

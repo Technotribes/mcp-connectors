@@ -33,11 +33,11 @@ You do not need to edit any files.
 
 | Connector | Download |
 | --- | --- |
-| Telegram (96 tools) | [telegram-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/telegram-connector.mcpb) |
-| Discord (32 tools) | [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb) |
-| Angel One, read-only (23 tools) | [angelone-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/angelone-connector.mcpb) |
-| YouTube, read-only (28 tools) | [youtube-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/youtube-connector.mcpb) |
-| Twitch, read-only (19 tools) | [twitch-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/twitch-connector.mcpb) |
+| Telegram (96 tools) | [telegram-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/telegram-connector.mcpb) |
+| Discord (32 tools) | [discord-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/discord-connector.mcpb) |
+| Angel One, read-only (23 tools) | [angelone-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/angelone-connector.mcpb) |
+| YouTube, read-only (28 tools) | [youtube-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/youtube-connector.mcpb) |
+| Twitch, read-only (19 tools) | [twitch-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/twitch-connector.mcpb) |
 
 1. Download the file for the connector you want.
 2. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
@@ -50,18 +50,18 @@ You do not need to edit any files.
 2. Add this repository as a plugin source. You do this only once:
 
 ```
-/plugin marketplace add AkshitMunjal/mcp-connectors
+/plugin marketplace add Technotribes/mcp-connectors
 ```
 
 3. Install the connector you want:
 
 | Connector | Command |
 | --- | --- |
-| Telegram | `/plugin install telegram-connector@akshit-mcp-connectors` |
-| Discord | `/plugin install discord-connector@akshit-mcp-connectors` |
-| Angel One | `/plugin install angelone-connector@akshit-mcp-connectors` |
-| YouTube | `/plugin install youtube-connector@akshit-mcp-connectors` |
-| Twitch | `/plugin install twitch-connector@akshit-mcp-connectors` |
+| Telegram | `/plugin install telegram-connector@technotribes-mcp-connectors` |
+| Discord | `/plugin install discord-connector@technotribes-mcp-connectors` |
+| Angel One | `/plugin install angelone-connector@technotribes-mcp-connectors` |
+| YouTube | `/plugin install youtube-connector@technotribes-mcp-connectors` |
+| Twitch | `/plugin install twitch-connector@technotribes-mcp-connectors` |
 
 4. When Claude Code asks where to install, choose **Install for you (user scope)**, then paste your token or key when asked.
 5. Load it:
@@ -113,7 +113,7 @@ The `.mcpb` files above already contain the connector. A skill is an optional ex
 Open **Settings > Plugins > Add > Add marketplace** and enter:
 
 ```
-AkshitMunjal/mcp-connectors
+Technotribes/mcp-connectors
 ```
 
 Then install the plugin you want. In Claude Desktop and claude.ai this adds only the guide skill, not the connector, so install the `.mcpb` file as well.

@@ -8,8 +8,8 @@
     "url": "https://github.com/AkshitMunjal"
   },
   "license": "MIT",
-  "homepage": "https://github.com/AkshitMunjal/mcp-connectors",
-  "repository": "https://github.com/AkshitMunjal/mcp-connectors",
+  "homepage": "https://github.com/Technotribes/mcp-connectors",
+  "repository": "https://github.com/Technotribes/mcp-connectors",
   "userConfig": {
     "api_key": {
       "type": "string",

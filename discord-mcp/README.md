@@ -54,7 +54,7 @@ If this repository is private, you also need to be added to it and be signed in 
 You need Claude Desktop. You do not need to edit any files or install Python.
 
 1. Create your bot and invite it to your server. This is Step 2 and Step 3 in the manual setup below.
-2. Download [discord-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/discord-connector.mcpb).
+2. Download [discord-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/discord-connector.mcpb).
 3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
 4. Click **Install** and paste your bot token. The two switches are off by default:
    - **Switch on manage tools** lets Claude create and edit channels, roles and events.
@@ -145,7 +145,7 @@ Make a copy of the file first. If it is empty, paste all of this:
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/AkshitMunjal/mcp-connectors@discord-v0.1.1#subdirectory=discord-mcp",
+        "git+https://github.com/Technotribes/mcp-connectors@discord-v0.1.1#subdirectory=discord-mcp",
         "discord-mcp",
         "--stdio"
       ],
@@ -298,7 +298,7 @@ A new version may need new bot permissions. Add them in **Server Settings > Role
 For changing the code. You need Python 3.10 or newer.
 
 ```
-git clone https://github.com/AkshitMunjal/mcp-connectors.git
+git clone https://github.com/Technotribes/mcp-connectors.git
 ```
 
 ```

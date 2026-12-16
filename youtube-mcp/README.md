@@ -52,7 +52,7 @@ You need:
 You need Claude Desktop. You do not need to edit any files or install Python.
 
 1. Make a free API key. This is Step 2 in the manual setup below.
-2. Download [youtube-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/youtube-connector.mcpb).
+2. Download [youtube-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/youtube-connector.mcpb).
 3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
 4. Click **Install** and paste your API key in the box. It stays on your computer.
 5. Click **Save**, turn the extension on, start a new chat, and ask: `Show the latest 3 videos of @Google`.
@@ -110,7 +110,7 @@ Add this inside `"mcpServers"` and put in your own key:
   "command": "uvx",
   "args": [
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors@youtube-v0.2.0#subdirectory=youtube-mcp",
+    "git+https://github.com/Technotribes/mcp-connectors@youtube-v0.2.0#subdirectory=youtube-mcp",
     "youtube-mcp",
     "--stdio"
   ],
@@ -225,7 +225,7 @@ Google gives each key 10,000 units a day, free. A search costs 100 units. Every 
 ## Run from source
 
 ```
-git clone https://github.com/AkshitMunjal/mcp-connectors
+git clone https://github.com/Technotribes/mcp-connectors
 cd mcp-connectors/youtube-mcp
 ```
 

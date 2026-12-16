@@ -53,7 +53,7 @@ You need:
 You need Claude Desktop. You do not need to edit any files or install Python.
 
 1. Make your free Twitch app. See the next section. You will get a Client ID and a Client Secret.
-2. Download [twitch-connector.mcpb](https://github.com/AkshitMunjal/mcp-connectors/releases/latest/download/twitch-connector.mcpb).
+2. Download [twitch-connector.mcpb](https://github.com/Technotribes/mcp-connectors/releases/latest/download/twitch-connector.mcpb).
 3. Open Claude Desktop, go to **Settings, Desktop app, Extensions**, and drag the file in.
 4. Click **Install** and paste your Client ID and Client Secret in the two boxes. They stay on your computer.
 5. Click **Save**, turn the extension on, start a new chat, and ask: `Who are the top 3 live streams on Twitch right now?`
@@ -109,7 +109,7 @@ Add this inside `"mcpServers"` and put in your own values:
   "command": "uvx",
   "args": [
     "--from",
-    "git+https://github.com/AkshitMunjal/mcp-connectors@twitch-v0.1.0#subdirectory=twitch-mcp",
+    "git+https://github.com/Technotribes/mcp-connectors@twitch-v0.1.0#subdirectory=twitch-mcp",
     "twitch-mcp",
     "--stdio"
   ],
@@ -205,7 +205,7 @@ All 19 are read-only.
 ## Run from source
 
 ```
-git clone https://github.com/AkshitMunjal/mcp-connectors
+git clone https://github.com/Technotribes/mcp-connectors
 cd mcp-connectors/twitch-mcp
 ```
 
